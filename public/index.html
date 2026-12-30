@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0d0c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Party Poker — Texas Hold'em</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-deck="4color" data-theme="green">
+  <!-- Reusable SVG Sprite (UI Icons + Crisp Vector Playing Card Suits + Stacked Casino Chips) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="suit-s" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1.8C8.6 6.4 3.5 10 3.5 14.3c0 2.9 2.2 5 4.9 5 1.3 0 2.4-.5 3.1-1.4-.1 1.7-.7 3.1-2 4.3h5c-1.3-1.2-1.9-2.6-2-4.3.7.9 1.8 1.4 3.1 1.4 2.7 0 4.9-2.1 4.9-5 0-4.3-5.1-7.9-8.5-12.5z"/>
+    </symbol>
+    <symbol id="suit-h" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 21.5C6.8 17.5 2.5 13.7 2.5 8.8 2.5 5.4 5.1 2.8 8.2 2.8c1.7 0 3.1.8 3.8 2 .7-1.2 2.1-2 3.8-2 3.1 0 5.7 2.6 5.7 6 0 4.9-4.3 8.7-9.5 12.7z"/>
+    </symbol>
+    <symbol id="suit-d" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1.8L20.8 12 12 22.2 3.2 12 12 1.8z"/>
+    </symbol>
+    <symbol id="suit-c" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.2a4.3 4.3 0 0 0-3.5 6.8 4.4 4.4 0 1 0 2.9 7.5c-.2 1.8-.8 3.3-2 4.7h5.2c-1.2-1.4-1.8-2.9-2-4.7a4.4 4.4 0 1 0 2.9-7.5A4.3 4.3 0 0 0 12 2.2z"/>
+    </symbol>
+    <!-- Realistic 3D Tilted Cylindrical Clay Casino Chips (Matched to Reference Image 3!) -->
+    <symbol id="chip-gold" viewBox="0 0 32 32">
+      <defs>
+        <linearGradient id="cg-side" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#9a5b08"/><stop offset="35%" stop-color="#e59a1a"/><stop offset="70%" stop-color="#b86d0a"/><stop offset="100%" stop-color="#6e3d04"/>
+        </linearGradient>
+        <radialGradient id="cg-top" cx="38%" cy="32%" r="68%">
+          <stop offset="0%" stop-color="#ffe580"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#c26808"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="16" cy="24" rx="11.5" ry="5.5" fill="rgba(0,0,0,0.45)"/>
+      <!-- 3 stacked clay chips with 3D cylindrical side walls -->
+      <path d="M5 17v4.2c0 2.9 4.9 5.3 11 5.3s11-2.4 11-5.3V17z" fill="url(#cg-side)"/>
+      <ellipse cx="16" cy="17" rx="11" ry="5.3" fill="#b45309"/>
+      <path d="M5 13.2v3.8c0 2.9 4.9 5.3 11 5.3s11-2.4 11-5.3v-3.8z" fill="url(#cg-side)"/>
+      <ellipse cx="16" cy="13.2" rx="11" ry="5.3" fill="#d97706"/>
+      <path d="M5 9.5v3.7c0 2.9 4.9 5.3 11 5.3s11-2.4 11-5.3V9.5z" fill="url(#cg-side)"/>
+      <!-- White edge stripes on side -->
+      <rect x="8.2" y="12.8" width="2.2" height="3.2" rx="0.6" fill="rgba(255,255,255,0.82)"/>
+      <rect x="14.9" y="14.1" width="2.2" height="3.2" rx="0.6" fill="rgba(255,255,255,0.88)"/>
+      <rect x="21.6" y="12.8" width="2.2" height="3.2" rx="0.6" fill="rgba(255,255,255,0.75)"/>
+      <!-- Glossy top face -->
+      <ellipse cx="16" cy="9.5" rx="11" ry="5.3" fill="url(#cg-top)" stroke="#fff7d6" stroke-width="1"/>
+      <ellipse cx="16" cy="9.5" rx="7.6" ry="3.5" fill="none" stroke="rgba(255,255,255,0.82)" stroke-width="1.8" stroke-dasharray="3 3.2"/>
+      <ellipse cx="16" cy="9.5" rx="4.6" ry="2.1" fill="#ea8c0c" stroke="rgba(255,255,255,0.45)" stroke-width="0.7"/>
+    </symbol>
+
+    <symbol id="chip-stack" viewBox="0 0 36 32">
+      <defs>
+        <linearGradient id="cb-side" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1e3a8a"/><stop offset="45%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#172554"/>
+        </linearGradient>
+        <linearGradient id="cr-side" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#7f1d1d"/><stop offset="45%" stop-color="#ef4444"/><stop offset="100%" stop-color="#450a0a"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="12" cy="24.5" rx="9.5" ry="4.4" fill="rgba(0,0,0,0.42)"/>
+      <ellipse cx="24" cy="25" rx="9.5" ry="4.4" fill="rgba(0,0,0,0.42)"/>
+      <!-- Left blue stack -->
+      <path d="M3 12v10c0 2.4 4 4.3 9 4.3s9-1.9 9-4.3V12z" fill="url(#cb-side)"/>
+      <ellipse cx="12" cy="12" rx="9" ry="4.3" fill="#60a5fa" stroke="#eff6ff" stroke-width="0.9"/>
+      <ellipse cx="12" cy="12" rx="6" ry="2.7" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2.6 2.8"/>
+      <!-- Right crimson stack -->
+      <path d="M15 9.5v13c0 2.4 4 4.3 9 4.3s9-1.9 9-4.3v-13z" fill="url(#cr-side)"/>
+      <ellipse cx="24" cy="9.5" rx="9" ry="4.3" fill="#f87171" stroke="#fff1f2" stroke-width="0.9"/>
+      <ellipse cx="24" cy="9.5" rx="6" ry="2.7" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2.6 2.8"/>
+    </symbol>
+
+    <symbol id="chip-red" viewBox="0 0 32 32">
+      <ellipse cx="16" cy="24.5" rx="11.5" ry="5.5" fill="rgba(0,0,0,0.48)"/>
+      <path d="M5 10v11.5c0 2.9 4.9 5.3 11 5.3s11-2.4 11-5.3V10z" fill="#991b1b"/>
+      <rect x="8.2" y="13.5" width="2.2" height="5" rx="0.6" fill="rgba(255,255,255,0.85)"/>
+      <rect x="14.9" y="15" width="2.2" height="5" rx="0.6" fill="rgba(255,255,255,0.9)"/>
+      <rect x="21.6" y="13.5" width="2.2" height="5" rx="0.6" fill="rgba(255,255,255,0.8)"/>
+      <ellipse cx="16" cy="10" rx="11" ry="5.3" fill="#ef4444" stroke="#fee2e2" stroke-width="1"/>
+      <ellipse cx="16" cy="10" rx="7.6" ry="3.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="3 3.2"/>
+      <ellipse cx="16" cy="10" rx="4.4" ry="2" fill="#b91c1c"/>
+    </symbol>
+
+    <symbol id="chip-cluster" viewBox="0 0 74 30">
+      <ellipse cx="15" cy="22" rx="9" ry="4.2" fill="rgba(0,0,0,0.4)"/>
+      <ellipse cx="30" cy="23" rx="9" ry="4.2" fill="rgba(0,0,0,0.4)"/>
+      <ellipse cx="44" cy="22" rx="9" ry="4.2" fill="rgba(0,0,0,0.4)"/>
+      <ellipse cx="59" cy="23" rx="9" ry="4.2" fill="rgba(0,0,0,0.4)"/>
+      <path d="M6 12v8.5c0 2.3 4 4.1 9 4.1s9-1.8 9-4.1V12z" fill="#15803d"/>
+      <ellipse cx="15" cy="12" rx="9" ry="4.1" fill="#4ade80" stroke="#f0fdf4" stroke-width="0.9"/>
+      <path d="M21 10.5v11c0 2.3 4 4.1 9 4.1s9-1.8 9-4.1v-11z" fill="#991b1b"/>
+      <ellipse cx="30" cy="10.5" rx="9" ry="4.1" fill="#f87171" stroke="#fef2f2" stroke-width="0.9"/>
+      <path d="M35 8v12.5c0 2.3 4 4.1 9 4.1s9-1.8 9-4.1V8z" fill="#1e293b"/>
+      <ellipse cx="44" cy="8" rx="9" ry="4.1" fill="#475569" stroke="#f8fafc" stroke-width="0.9"/>
+      <path d="M50 11.5v10c0 2.3 4 4.1 9 4.1s9-1.8 9-4.1v-10z" fill="#b45309"/>
+      <ellipse cx="59" cy="11.5" rx="9" ry="4.1" fill="#fbbf24" stroke="#fffbeb" stroke-width="0.9"/>
+    </symbol>
+    <symbol id="i-spade" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2C9 6.5 4 10.2 4 14.3 4 17 6.1 19 8.6 19c1.2 0 2.3-.5 3-1.3-.1 1.6-.6 3-1.8 4.3h4.4c-1.2-1.3-1.7-2.7-1.8-4.3.7.8 1.8 1.3 3 1.3 2.5 0 4.6-2 4.6-4.7C20 10.2 15 6.5 12 2z"/>
+    </symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+      <path d="M14 14h3v3h-3zM20 14v3h-1M14 20h3M20 20h1"/>
+    </symbol>
+    <symbol id="i-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/>
+    </symbol>
+    <symbol id="i-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+    </symbol>
+    <symbol id="i-ledger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2-3-2z"/>
+      <line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="14" y2="13"/>
+    </symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+      <circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/>
+      <line x1="12" y1="3" x2="12" y2="7.5"/><line x1="12" y1="16.5" x2="12" y2="21"/>
+      <line x1="3" y1="12" x2="7.5" y2="12"/><line x1="16.5" y1="12" x2="21" y2="12"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+    </symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="7" y="3" width="12" height="16" rx="2"/>
+      <path d="M5 7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/>
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9.5"/>
+      <path d="M9.2 9.2a2.8 2.8 0 0 1 5.4 1c0 1.8-2.6 2.3-2.6 3.8"/>
+      <circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+      <polyline points="3 3 3 8 8 8"/>
+      <polyline points="12 7 12 12 15.5 14"/>
+    </symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"/>
+    </symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"/>
+    </symbol>
+  </svg>
+
+  <!-- ==================== LOBBY SCREEN ==================== -->
+  <section id="lobby-screen" class="screen">
+    <div class="lobby-shell">
+      <header class="brand-bar">
+        <div class="brand-mark"><svg class="ico"><use href="#i-spade"/></svg></div>
+        <div class="brand-text">
+          <h1>PARTY POKER</h1>
+          <p>Texas Hold'em สำหรับเล่นบนมือถือกับเพื่อน</p>
+        </div>
+      </header>
+
+      <div id="reconnect-banner" class="reconnect-bar hidden">
+        <div>
+          <div class="reconnect-bar-title">กลับเข้าโต๊ะเดิม</div>
+          <div id="reconnect-info" class="reconnect-bar-sub"></div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="btn-reconnect" class="btn btn-primary btn-xs" type="button">เข้าต่อ</button>
+          <button id="btn-dismiss-reconnect" class="icon-btn" style="width:28px;height:28px;" type="button" aria-label="ปิด">
+            <svg class="ico-sm"><use href="#i-close"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel lobby-panel">
+        <div class="segmented">
+          <button id="tab-join" class="seg-btn active" type="button">เข้าห้องเพื่อน</button>
+          <button id="tab-create" class="seg-btn" type="button">สร้างห้องใหม่</button>
+        </div>
+
+        <div id="room-code-field" class="field-group">
+          <label class="field-label" for="input-room-code">รหัสห้อง</label>
+          <input id="input-room-code" class="input input-code" type="text" maxlength="6" placeholder="A7K2" autocomplete="off" />
+        </div>
+
+        <div id="player-profile-section" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="profile-row">
+            <div class="profile-preview">
+              <img id="selected-avatar-preview" src="/avatars/av-1.svg" alt="Avatar" />
+            </div>
+            <input id="input-name" class="input" type="text" maxlength="18" placeholder="ชื่อเล่นของคุณ" autocomplete="nickname" />
+          </div>
+          <div id="avatar-picker" class="avatar-grid"></div>
+        </div>
+
+        <div id="create-config-fields" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="field-group">
+            <div class="field-header-row">
+              <label class="field-label" for="input-buyin">ชิปเริ่มต้น</label>
+              <span id="lobby-buyin-baht" class="bb-depth-badge">1,000 ชิป = 1,000 ฿</span>
+            </div>
+            <div class="input-with-unit">
+              <input id="input-buyin" class="input num" type="number" min="50" step="50" value="1000" placeholder="1000" inputmode="numeric" />
+              <span class="input-unit">ชิป</span>
+            </div>
+            <div id="buyin-pills" class="option-pills">
+              <button class="opt-pill" data-val="500" type="button">500</button>
+              <button class="opt-pill active" data-val="1000" type="button">1,000</button>
+              <button class="opt-pill" data-val="2000" type="button">2,000</button>
+              <button class="opt-pill" data-val="5000" type="button">5,000</button>
+              <button class="opt-pill" data-val="10000" type="button">10,000</button>
+            </div>
+          </div>
+
+          <details class="lobby-more">
+            <summary class="lobby-more-toggle">
+              <span>ตั้งค่าเพิ่มเติม</span>
+              <span class="lobby-more-meta">บลายด์ • อัตราบาท • เวลา • จอกลาง</span>
+            </summary>
+            <div class="lobby-more-body">
+              <div class="field-group">
+                <span class="field-label">รูปแบบหน้าจอ</span>
+                <div class="segmented seg-compact">
+                  <button id="mode-player-btn" class="seg-btn active" type="button">
+                    <svg class="ico-sm"><use href="#i-phone"/></svg>
+                    <span>นั่งเล่น (มือถือ)</span>
+                  </button>
+                  <button id="mode-table-btn" class="seg-btn" type="button">
+                    <svg class="ico-sm"><use href="#i-monitor"/></svg>
+                    <span>จอกลางโต๊ะ</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">เดิมพันต่อตา (เล็ก / ใหญ่)</span>
+                <div id="blinds-pace-pills" class="option-pills">
+                  <button class="opt-pill blind-pill" data-bbs="100" type="button">
+                    <span class="blind-pill-main" data-pair>5 / 10</span>
+                    <span class="blind-pill-sub">เล่นยาว</span>
+                  </button>
+                  <button class="opt-pill blind-pill active" data-bbs="50" type="button">
+                    <span class="blind-pill-main" data-pair>10 / 20</span>
+                    <span class="blind-pill-sub">มาตรฐาน</span>
+                  </button>
+                  <button class="opt-pill blind-pill" data-bbs="25" type="button">
+                    <span class="blind-pill-main" data-pair>20 / 40</span>
+                    <span class="blind-pill-sub">เกมเร็ว</span>
+                  </button>
+                </div>
+                <div class="blinds-edit-row">
+                  <div class="input-with-unit">
+                    <input id="input-sb" class="input num" type="number" min="1" value="10" inputmode="numeric" style="font-size:14px;padding:8px 42px 8px 10px;" />
+                    <span class="input-unit" style="right:10px;">เล็ก</span>
+                  </div>
+                  <span class="blinds-sep">/</span>
+                  <div class="input-with-unit">
+                    <input id="input-bb" class="input num" type="number" min="2" value="20" inputmode="numeric" style="font-size:14px;padding:8px 42px 8px 10px;" />
+                    <span class="input-unit" style="right:10px;">ใหญ่</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">อัตราแลกชิป</span>
+                <div id="lobby-rate-pills" class="option-pills">
+                  <button class="opt-pill active" data-rate="1" type="button">1 ชิป = 1 ฿</button>
+                  <button class="opt-pill" data-rate="0.1" type="button">10 ชิป = 1 ฿</button>
+                  <button class="opt-pill" data-rate="0.2" type="button">5 ชิป = 1 ฿</button>
+                  <button class="opt-pill" data-rate="0" type="button">นับแค่ชิป</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">เวลาคิดต่อตา</span>
+                <div id="timer-pills" class="option-pills">
+                  <button class="opt-pill" data-sec="0" type="button">ปิด</button>
+                  <button class="opt-pill active" data-sec="30" type="button">30 วิ</button>
+                  <button class="opt-pill" data-sec="45" type="button">45 วิ</button>
+                  <button class="opt-pill" data-sec="60" type="button">60 วิ</button>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <button id="btn-enter-room" class="btn btn-primary btn-full" type="button">เข้าร่วมโต๊ะ</button>
+        <button id="btn-demo-bots" class="btn btn-ghost btn-full btn-sm" type="button">ทดลองเล่นกับบอท (6 คน)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PLAYER SCREEN (N8-STYLE VERTICAL PORTRAIT TABLE) ==================== -->
+  <section id="player-screen" class="screen hidden">
+    <header class="hud-bar">
+      <button id="btn-room-qr" class="hud-pill" type="button" title="ชวนเพื่อนด้วย QR Code">
+        <span class="hud-pill-icon"><svg class="ico-sm"><use href="#i-qr"/></svg></span>
+        <span id="top-room-code" class="hud-code">----</span>
+        <span class="hud-divider"></span>
+        <span id="top-blinds" class="hud-meta">10/20</span>
+      </button>
+
+      <div class="hud-actions">
+        <button id="btn-sfx-toggle" class="hud-btn" type="button" title="เสียงเอฟเฟกต์">
+          <svg class="ico"><use href="#i-vol-on"/></svg>
+        </button>
+        <button id="btn-open-history" class="hud-btn" type="button" title="ประวัติการเล่นแต่ละตา">
+          <svg class="ico"><use href="#i-history"/></svg>
+        </button>
+        <button id="btn-open-help" class="hud-btn" type="button" title="กติกาและลำดับไพ่">
+          <svg class="ico"><use href="#i-help"/></svg>
+        </button>
+        <button id="btn-open-settle" class="hud-btn" type="button" title="สรุปยอดได้-เสีย">
+          <svg class="ico"><use href="#i-ledger"/></svg>
+        </button>
+        <button id="btn-open-menu" class="hud-btn has-badge" type="button" title="เมนูและตั้งค่า">
+          <svg class="ico"><use href="#i-sliders"/></svg>
+          <span id="menu-pending-badge" class="hud-badge hidden">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Full-Height Sculpted N8 Vertical Poker Oval -->
+    <main class="n8-arena">
+      <div class="n8-felt-oval">
+        <div class="n8-felt-surface">
+          <div id="opponents-layer" class="n8-seats-layer"></div>
+          <div id="bets-layer" class="n8-seats-layer"></div>
+          <div id="dealer-layer" class="n8-seats-layer"></div>
+
+          <div id="alone-invite-card" class="n8-invite-card hidden">
+            <div class="n8-invite-card-title">รอเพื่อนเข้าโต๊ะ</div>
+            <button id="btn-center-invite" class="btn btn-primary btn-xs" type="button">
+              <svg class="ico-sm"><use href="#i-qr"/></svg>
+              <span>เปิด QR ชวนเพื่อน</span>
+            </button>
+          </div>
+
+          <div class="n8-board-center">
+            <button id="board-pot-pill" class="pot-pill pot-pill-btn" type="button" title="แตะเพื่อดูประวัติการเล่นตานี้">
+              <span class="pot-label">กองกลางโดยรวม</span>
+              <span id="board-pot-amount" class="pot-num num">0</span>
+            </button>
+            <div id="board-side-pots" class="side-pots-row"></div>
+            <div id="board-community" class="community-cards"></div>
+            <div id="board-pot-chips" class="board-pot-chips hidden">
+              <svg style="width:62px;height:25px;"><use href="#chip-cluster"/></svg>
+              <span id="board-pot-chips-val" class="num">0</span>
+            </div>
+            <div id="board-winner-banner" class="winner-banner hidden"></div>
+            <div id="felt-watermark" class="felt-watermark">10 / 20</div>
+          </div>
+
+          <div id="hero-bet-anchor" class="n8-hero-bet-anchor"></div>
+          <div id="mobile-fx-layer" class="fx-layer"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Hero Dock (Unified N8 Center Hero Pod: Cards tucked into Trapezoid Plate + Ruby Action Bar!) -->
+    <section class="hero-dock">
+      <div class="hero-hand-row">
+        <div class="hero-left-slot">
+          <div id="my-role-badges" class="hero-role-row"></div>
+        </div>
+
+        <div id="hero-profile-pill" class="n8-hero-pod">
+          <div id="hero-timer-pill" class="hero-dial-timer hidden" data-timer-ring>
+            <div class="hero-dial-core">
+              <span id="hero-timer-sec" class="hero-dial-num">30</span>
+            </div>
+          </div>
+          <div id="peek-area" class="peek-stage" oncontextmenu="return false;">
+            <div class="hero-avatar-bg">
+              <img id="my-avatar-img" class="my-avatar-img" src="/avatars/av-1.svg" alt="Me" />
+            </div>
+            <div class="peek-cards-fan">
+              <div id="hole-flip-0" class="flip-card">
+                <div class="flip-face flip-back"><div class="pcard back"></div></div>
+                <div class="flip-face flip-front" id="hole-front-0"></div>
+              </div>
+              <div id="hole-flip-1" class="flip-card">
+                <div class="flip-face flip-back"><div class="pcard back"></div></div>
+                <div class="flip-face flip-front" id="hole-front-1"></div>
+              </div>
+              <div id="hero-premium-fx" class="n8-prem-fx hidden" aria-hidden="true">
+                <span class="n8-prem-aura"></span>
+                <span class="n8-prem-spark sp-1"></span>
+                <span class="n8-prem-spark sp-2"></span>
+                <span class="n8-prem-spark sp-3"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-plate-wrap">
+            <div class="hero-plate">
+              <div id="my-name" class="hero-name-line">ผู้เล่น</div>
+              <div class="hero-stack-line"><span id="my-chips">0</span></div>
+              <div id="my-action-strip" class="n8-action-strip hidden"></div>
+            </div>
+          </div>
+          <span id="hero-win-badge" class="n8-win-badge hero-win-badge hidden">WIN</span>
+          <div id="hero-timebar-row" class="n8-timer-row hero-timer-row hidden">
+            <div class="n8-timebar-track">
+              <div class="n8-timebar-fill" data-timer-bar></div>
+            </div>
+          </div>
+          <div id="peek-hint-bar" class="peek-caption">รอแจกไพ่</div>
+          <div id="my-bet-badge" style="display:none;"></div>
+        </div>
+
+        <div class="hero-right-controls">
+          <button id="btn-quick-rebuy" class="btn btn-emerald btn-xs hidden" type="button">
+            <svg class="ico-sm"><use href="#i-plus"/></svg>
+            <span>เติมชิป</span>
+          </button>
+          <button id="btn-show-cards" class="show-cards-pill hidden" type="button">
+            <svg class="ico-sm"><use href="#i-cards"/></svg>
+            <span>โชว์ไพ่</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Thumb Action Bar (Authentic N8 Mobile Vertical Raise Column!) -->
+      <div class="action-bar">
+        <div id="raise-panel" class="n8-vraise-popover hidden">
+          <div class="n8-vraise-header">
+            <span id="raise-amount-display" class="n8-vraise-amt num">40</span>
+            <button id="btn-raise-cancel" class="n8-vraise-close" type="button" aria-label="ปิด">
+              <svg class="ico-sm"><use href="#i-close"/></svg>
+            </button>
+          </div>
+          <div class="n8-vraise-body">
+            <div id="raise-presets" class="n8-vraise-presets">
+              <button class="n8-vpreset preset-btn is-allin" data-preset="allin" type="button">All-In</button>
+              <button class="n8-vpreset preset-btn" data-preset="p3" type="button">100%</button>
+              <button class="n8-vpreset preset-btn" data-preset="p2" type="button">75%</button>
+              <button class="n8-vpreset preset-btn" data-preset="p4" type="button">50%</button>
+              <button class="n8-vpreset preset-btn" data-preset="p1" type="button">25%</button>
+            </div>
+            <div class="n8-vslider-col">
+              <button id="btn-raise-plus" class="n8-vstep-btn" type="button">+</button>
+              <div id="vslider-track" class="n8-vslider-track">
+                <div id="vslider-fill" class="n8-vslider-fill"></div>
+                <div id="vslider-thumb" class="n8-vslider-thumb"></div>
+              </div>
+              <button id="btn-raise-minus" class="n8-vstep-btn" type="button">−</button>
+            </div>
+          </div>
+          <input id="raise-slider" type="hidden" value="40" />
+        </div>
+
+        <div id="action-buttons-row" class="action-grid hidden">
+          <button id="btn-act-fold" class="btn btn-n8-fold" type="button">หมอบ</button>
+          <button id="btn-act-call" class="btn btn-n8-call" type="button">ผ่าน</button>
+          <button id="btn-act-raise" class="btn btn-n8-raise" type="button">เกทับ</button>
+        </div>
+
+        <div id="busted-rebuy-row" class="hidden">
+          <button id="btn-busted-rebuy" class="btn btn-emerald btn-full" type="button">ชิปหมดแล้ว — กดเติมชิปเล่นต่อ</button>
+        </div>
+
+        <div id="next-hand-row" class="hidden">
+          <button id="btn-start-hand" class="btn btn-primary btn-full" type="button">เริ่มแจกไพ่</button>
+        </div>
+
+        <div id="preaction-row" class="n8-preaction-row hidden">
+          <button id="btn-pre-checkfold" class="n8-pre-btn" type="button">
+            <span class="n8-pre-box"><svg class="ico-sm"><use href="#i-check"/></svg></span>
+            <span id="pre-checkfold-label" class="n8-pre-label">ผ่าน / หมอบ</span>
+          </button>
+        </div>
+
+        <div id="status-bar-pill" class="status-pill hidden">รอผู้เล่น...</div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ==================== TABLE VIEW SCREEN (CENTER DISPLAY) ==================== -->
+  <section id="table-screen" class="screen hidden">
+    <header class="hud-bar">
+      <button id="btn-table-qr" class="hud-pill" type="button" title="ขยาย QR Code">
+        <span class="hud-pill-icon"><svg class="ico-sm"><use href="#i-monitor"/></svg></span>
+        <span id="table-room-code" class="hud-code">----</span>
+        <span class="hud-divider"></span>
+        <span id="table-blinds" class="hud-meta">10/20</span>
+        <span class="hud-divider"></span>
+        <span id="table-hand-num" class="hud-meta">ตา #0</span>
+      </button>
+
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button id="btn-table-start" class="btn btn-primary btn-xs hidden" type="button">แจกไพ่</button>
+        <div class="hud-actions">
+          <button id="btn-table-sfx" class="hud-btn" type="button" title="เปิด/ปิดเสียง">
+            <svg class="ico"><use href="#i-vol-on"/></svg>
+          </button>
+          <button id="btn-table-history" class="hud-btn" type="button" title="ประวัติการเล่นแต่ละตา">
+            <svg class="ico"><use href="#i-history"/></svg>
+          </button>
+          <button id="btn-table-settle" class="hud-btn" type="button" title="สรุปยอดได้-เสีย">
+            <svg class="ico"><use href="#i-ledger"/></svg>
+          </button>
+          <button id="btn-table-exit" class="hud-btn danger" type="button" title="ออกจากโหมดจอกลาง">
+            <svg class="ico"><use href="#i-exit"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="table-stage">
+      <div id="poker-oval" class="poker-oval">
+        <div class="poker-oval-felt">
+          <div class="oval-center-board">
+            <button id="table-pot-pill" class="pot-pill pot-pill-btn" style="padding:5px 24px;" type="button" title="แตะเพื่อดูประวัติการเล่น">
+              <span class="pot-label">กองกลางโดยรวม</span>
+              <span id="table-pot-amount" class="pot-num num" style="font-size:21px;">0</span>
+            </button>
+            <div id="table-side-pots" class="side-pots-row"></div>
+            <div id="table-community" class="community-cards"></div>
+            <div id="table-pot-chips" class="board-pot-chips hidden">
+              <svg style="width:74px;height:30px;"><use href="#chip-cluster"/></svg>
+              <span id="table-pot-chips-val" class="num" style="font-size:15px;">0</span>
+            </div>
+            <div id="table-winner-banner" class="winner-banner hidden"></div>
+            <div class="felt-watermark" id="table-watermark">10 / 20</div>
+          </div>
+          <div id="oval-seats-layer"></div>
+          <div id="oval-bets-layer" class="n8-seats-layer"></div>
+          <div id="oval-dealer-layer" class="n8-seats-layer"></div>
+          <div id="table-fx-layer" class="fx-layer"></div>
+        </div>
+      </div>
+
+      <div id="table-qr-corner" class="table-qr-corner" title="แตะเพื่อขยาย QR Code">
+        <span class="table-qr-label">สแกนเข้าโต๊ะ</span>
+        <div class="table-qr-frame">
+          <img id="table-qr-img" alt="QR Code" src="" />
+        </div>
+        <span id="table-qr-code" class="table-qr-code-pill">----</span>
+        <span class="table-qr-hint">แตะเพื่อขยาย</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- QR Invite Modal -->
+  <div id="modal-qr" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">ชวนเพื่อนเข้าโต๊ะ</h3>
+        <button class="close-btn" data-close-modal="modal-qr" type="button" aria-label="ปิด">
+          <svg class="ico-sm"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="qr-box">
+        <img id="modal-qr-img" alt="QR Code" src="" />
+        <div id="modal-qr-code" class="big-code">----</div>
+        <div id="modal-qr-url" class="url-copy-box"></div>
+      </div>
+      <button id="btn-copy-link" class="btn btn-primary btn-full btn-sm" type="button">
+        <svg class="ico-sm"><use href="#i-copy"/></svg>
+        <span>คัดลอก / แชร์ลิงก์</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Rebuy Modal -->
+  <div id="modal-rebuy" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">เติมชิป (Rebuy)</h3>
+        <button class="close-btn" data-close-modal="modal-rebuy" type="button" aria-label="ปิด">
+          <svg class="ico-sm"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <p id="rebuy-modal-desc" style="margin:0;font-size:13px;color:var(--text-secondary);line-height:1.45;">
+        เติมชิปเล่นต่อได้เลย ระบบจดยอดแยกเป็นรอบให้ในหน้าสรุปเงิน — จะโอนเข้ากองเลยหรือค่อยหักกลบตอนจบวงทีเดียวก็ได้ครับ
+      </p>
+      <div id="rebuy-pills" class="option-pills">
+        <button class="opt-pill" data-val="500" type="button">+500</button>
+        <button class="opt-pill active" data-val="1000" type="button">+1,000</button>
+        <button class="opt-pill" data-val="2000" type="button">+2,000</button>
+        <button class="opt-pill" data-val="5000" type="button">+5,000</button>
+        <button class="opt-pill" data-val="custom" type="button">อื่นๆ</button>
+      </div>
+      <div id="rebuy-custom-wrap" class="hidden">
+        <input id="input-rebuy-amount" class="input num" type="number" min="50" step="50" value="1000" placeholder="ระบุจำนวนชิป" />
+      </div>
+      <button id="btn-confirm-rebuy" class="btn btn-emerald btn-full" type="button">ยืนยันเติมชิป</button>
+    </div>
+  </div>
+
+  <!-- Settlement Modal (Redesigned: Banker Pool Mode + Direct Transfer Mode) -->
+  <div id="modal-settle" class="modal-backdrop hidden">
+    <div class="modal-card settle-modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">สรุปเงิน & เคลียร์ยอด</h3>
+        <button class="close-btn" data-close-modal="modal-settle" type="button" aria-label="ปิด">
+          <svg class="ico-sm"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="segmented seg-compact">
+        <button id="settle-tab-banker" class="seg-btn active" type="button">กองกลาง (เจ้ามือ)</button>
+        <button id="settle-tab-direct" class="seg-btn" type="button">โอนตรง (เสีย → ได้)</button>
+      </div>
+
+      <div class="field-group">
+        <div class="field-header-row">
+          <span class="field-label">อัตราแลกชิป</span>
+          <span id="settle-rate-label" class="bb-depth-badge">1 ชิป = 1 ฿</span>
+        </div>
+        <div id="rate-pills" class="option-pills">
+          <button class="opt-pill active" data-rate="1" type="button">1 ชิป = 1 ฿</button>
+          <button class="opt-pill" data-rate="0.1" type="button">10 ชิป = 1 ฿</button>
+          <button class="opt-pill" data-rate="0.2" type="button">5 ชิป = 1 ฿</button>
+          <button class="opt-pill" data-rate="0" type="button">นับแค่ชิป</button>
+          <button class="opt-pill" data-rate="custom" type="button">กำหนดเอง</button>
+        </div>
+        <div id="rate-custom-wrap" class="hidden" style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);">
+          <span>ทุก</span>
+          <input id="rate-chips" class="input num" style="padding:7px 8px;width:82px;text-align:center;" type="number" min="1" value="1000" />
+          <span>ชิป =</span>
+          <input id="rate-baht" class="input num" style="padding:7px 8px;width:82px;text-align:center;" type="number" min="0" value="100" />
+          <span>บาท</span>
+        </div>
+      </div>
+
+      <!-- TAB 1: BANKER POOL MODE (Pay into Banker at start -> Banker pays back remaining chips at end) -->
+      <div id="settle-panel-banker" class="settle-panel">
+        <div class="banker-hero-card">
+          <div class="banker-hero-left">
+            <span class="banker-hero-lbl">เงินในกองกลางรวม</span>
+            <span id="banker-total-money" class="banker-hero-val num">0 ฿</span>
+            <span id="banker-host-sub" class="banker-hero-sub">เจ้ามือกลาง: -</span>
+          </div>
+          <div class="banker-hero-stats">
+            <span id="banker-buyin-progress" class="banker-stat-pill">เก็บเข้ากอง 0/0</span>
+            <span id="banker-cashout-progress" class="banker-stat-pill">โอนคืน 0/0</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-header-row">
+            <span class="section-heading">1. เช็กยอดซื้อ/เติมเข้ากองกลาง (แยกทีละรอบ)</span>
+            <span class="settle-hint-sm">แตะติ๊กถ้าจ่ายแล้ว</span>
+          </div>
+          <div id="banker-buyin-list" class="settle-card-list"></div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-header-row">
+            <span class="section-heading">2. สรุปโอนเคลียร์สุทธิ (หักยอดค้างเติมให้แล้ว)</span>
+            <span class="settle-hint-sm">แตะติ๊กโอนแล้ว</span>
+          </div>
+          <div id="banker-cashout-list" class="settle-card-list"></div>
+          <div id="banker-balance-check" class="banker-balance-bar"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: DIRECT TRANSFER MODE (Losers pay Winners directly at end of night) -->
+      <div id="settle-panel-direct" class="settle-panel hidden">
+        <table class="settle-table">
+          <thead>
+            <tr>
+              <th>ผู้เล่น</th>
+              <th>ซื้อรวม</th>
+              <th>เหลือ</th>
+              <th>กำไร / ขาดทุน</th>
+            </tr>
+          </thead>
+          <tbody id="settle-tbody"></tbody>
+        </table>
+
+        <div class="field-group">
+          <div class="field-header-row">
+            <span class="section-heading">สรุปโอนตรง (แตะเพื่อติ๊กโอนแล้ว)</span>
+            <span id="settle-paid-progress" class="bb-depth-badge hidden"></span>
+          </div>
+          <div id="settle-transfers" class="settle-card-list"></div>
+        </div>
+      </div>
+
+      <button id="btn-copy-settle" class="btn btn-primary btn-full btn-sm" type="button">
+        <svg class="ico-sm"><use href="#i-copy"/></svg>
+        <span>คัดลอกสรุปส่งเข้ากลุ่ม LINE</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menu / Settings Modal (Clean & Scannable!) -->
+  <div id="modal-menu" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">เมนูโต๊ะ</h3>
+        <button class="close-btn" data-close-modal="modal-menu" type="button" aria-label="ปิด">
+          <svg class="ico-sm"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <!-- Pending Rebuy Requests for Host (Always accessible here even if top toast was closed!) -->
+      <div id="menu-pending-rebuys" class="menu-pending-box hidden">
+        <div class="field-header-row">
+          <span class="section-heading">คำขอเติมชิปที่รออนุมัติ</span>
+          <span id="menu-pending-count" class="bb-depth-badge">0</span>
+        </div>
+        <div id="menu-pending-list" class="menu-pending-list"></div>
+      </div>
+
+      <div class="grid-2">
+        <button id="btn-menu-rebuy" class="btn btn-emerald btn-sm" type="button">เติมชิป</button>
+        <button id="btn-menu-sitout" class="btn btn-secondary btn-sm" type="button">พักตา</button>
+        <button id="btn-menu-tableview" class="btn btn-secondary btn-sm" type="button">สลับเป็นจอกลาง</button>
+        <button id="btn-menu-leave" class="btn btn-danger btn-sm" type="button">ออกจากห้อง</button>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">ธีมโต๊ะ</span>
+        <div id="theme-pills" class="grid-3">
+          <button class="opt-pill active" data-theme="green" type="button">เขียว</button>
+          <button class="opt-pill" data-theme="blue" type="button">น้ำเงิน</button>
+          <button class="opt-pill" data-theme="carbon" type="button">คาร์บอน</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">สีหน้าไพ่</span>
+        <div class="segmented seg-compact">
+          <button id="btn-deck-4color" class="seg-btn active" type="button">ไพ่ 4 สี</button>
+          <button id="btn-deck-2color" class="seg-btn" type="button">ไพ่ 2 สี</button>
+        </div>
+      </div>
+
+      <div id="host-controls-box" class="hidden">
+        <details class="lobby-more">
+          <summary class="lobby-more-toggle">
+            <span>คำสั่งเจ้าของห้อง</span>
+            <span class="lobby-more-meta">บอท • ข้ามตา • บลายด์ • เวลา</span>
+          </summary>
+          <div class="lobby-more-body">
+            <div class="grid-2">
+              <button id="btn-host-add-bot" class="btn btn-secondary btn-sm" type="button">+ เพิ่มบอท</button>
+              <button id="btn-host-clear-bots" class="btn btn-ghost btn-sm" type="button">ลบบอททั้งหมด</button>
+            </div>
+            <button id="btn-host-force-fold" class="btn btn-secondary btn-sm" type="button">ข้ามคนที่ค้างตาอยู่</button>
+            <div class="field-group">
+              <span class="field-label">ระดับเดิมพัน (มีผลตาถัดไป)</span>
+              <div id="host-blinds-pills" class="option-pills"></div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">เวลาคิดต่อตา</span>
+              <div id="host-timer-pills" class="option-pills">
+                <button class="opt-pill" data-sec="0" type="button">ปิด</button>
+                <button class="opt-pill" data-sec="30" type="button">30 วิ</button>
+                <button class="opt-pill" data-sec="45" type="button">45 วิ</button>
+                <button class="opt-pill" data-sec="60" type="button">60 วิ</button>
+              </div>
+            </div>
+            <div id="host-player-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Beginner Quick Guide & Visual Hand Rankings Modal -->
+  <div id="modal-help" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">คู่มือมือใหม่ & ลำดับไพ่</h3>
+        <button class="close-btn" data-close-modal="modal-help" type="button" aria-label="ปิด">
+          <svg class="ico-sm"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="help-rules-box">
+        <div class="help-goal">
+          <span class="help-goal-lbl">เป้าหมายเกม</span>
+          <p>นำไพ่ในมือ <strong>2 ใบ</strong> + ไพ่กองกลาง <strong>5 ใบ</strong> มาจัดเป็นชุด <strong>5 ใบที่ใหญ่ที่สุด</strong></p>
+        </div>
+
+        <div class="help-btn-grid">
+          <div class="help-btn-card">
+            <span class="hr-tag hr-green">ผ่าน</span>
+            <span>ไม่ต้องลงชิปเพิ่ม</span>
+          </div>
+          <div class="help-btn-card">
+            <span class="hr-tag hr-blue">ตาม</span>
+            <span>ลงชิปเท่าเพื่อน</span>
+          </div>
+          <div class="help-btn-card">
+            <span class="hr-tag hr-amber">เกทับ</span>
+            <span>เพิ่มเดิมพันให้สูงขึ้น</span>
+          </div>
+          <div class="help-btn-card">
+            <span class="hr-tag hr-red">หมอบ</span>
+            <span>ทิ้งไพ่ ยอมแพ้ตานี้</span>
+          </div>
+        </div>
+
+        <div class="help-dealer-row">
+          <span class="help-d-dot">D</span>
+          <span>สัญลักษณ์ <strong>เจ้ามือประจำตา</strong> จะวนตามเข็มนาฬิกาทุกตา</span>
+        </div>
+      </div>
+
+      <div class="section-divider">
+        <span class="section-heading">ลำดับชุดไพ่ (1 ใหญ่สุด → 10 เล็กสุด)</span>
+        <div class="help-rank-list">
+          <div class="cheat-row"><span class="cheat-name"><b>1. รอยัลฟลัช</b> <small>เรียง A-K-Q-J-10 ดอกเดียว</small></span><span class="cheat-chips"><i class="cc-s">A♠</i><i class="cc-s">K♠</i><i class="cc-s">Q♠</i><i class="cc-s">J♠</i><i class="cc-s">10♠</i></span></div>
+          <div class="cheat-row"><span class="cheat-name"><b>2. สเตรทฟลัช</b> <small>เรียง 5 ใบ ดอกเดียวกัน</small></span><span class="cheat-chips"><i class="cc-h">9♥</i><i class="cc-h">8♥</i><i class="cc-h">7♥</i><i class="cc-h">6♥</i><i class="cc-h">5♥</i></span></div>
+          <div class="cheat-row"><span class="cheat-name"><b>3. โฟร์การ์ด</b> <small>เลขเหมือนกัน 4 ใบ</small></span><span class="cheat-chips"><i class="cc-s">A♠</i><i class="cc-h">A♥</i><i class="cc-d">A♦</i><i class="cc-c">A♣</i><i class="cc-s">K♠</i></span></div>
+          <div class="cheat-row"><span class="cheat-name"><b>4. ฟูลเฮาส์</b> <small>ตอง 3 ใบ + คู่ 2 ใบ</small></span><span class="cheat-chips"><i class="cc-s">K♠</i><i class="cc-h">K♥</i><i class="cc-d">K♦</i><i class="cc-c">Q♣</i><i class="cc-h">Q♥</i></span></div>
+          <div class="cheat-row"><span class="cheat-name"><b>5. ฟลัช (สี)</b> <small>ดอกเดียวกัน 5 ใบ ไม่ต้องเรียง</small></span><span class="cheat-chips"><i class="cc-d">A♦</i><i class="cc-d">J♦</i><i class="cc-d">8♦</i><i class="cc-d">5♦</i><i class="cc-d">2♦</i></span></div>
+          <div class="cheat-row"><span class="cheat-name"><b>6. สเตรท (เรียง)</b> <small>เลขเรียงกัน 5 ใบ คละดอกได้</small></span><span class="cheat-chips"><i class="cc-s">9♠</i><i class="cc-h">8♥</i><i class="cc-d">7♦</i><i class="cc-c">6♣</i><i class="cc-s">5♠</i></span></div>
+          <div class="cheat-row"><span class="cheat-name"><b>7. ตอง</b> <small>เลขเหมือนกัน 3 ใบ</small></span><span class="cheat-chips"><i class="cc-s">Q♠</i><i class="cc-h">Q♥</i><i class="cc-c">Q♣</i><i class="cc-d">9♦</i><i class="cc-s">4♠</i></span></div>
+          <div class="cheat-row"><span class="cheat-name"><b>8. สองคู่</b> <small>เลขคู่ 2 ชุด</small></span><span class="cheat-chips"><i class="cc-s">J♠</i><i class="cc-h">J♥</i><i class="cc-d">8♦</i><i class="cc-c">8♣</i><i class="cc-s">A♠</i></span></div>
+          <div class="cheat-row"><span class="cheat-name"><b>9. หนึ่งคู่</b> <small>เลขเหมือนกัน 2 ใบ</small></span><span class="cheat-chips"><i class="cc-h">10♥</i><i class="cc-d">10♦</i><i class="cc-s">K♠</i><i class="cc-c">7♣</i><i class="cc-s">3♠</i></span></div>
+          <div class="cheat-row"><span class="cheat-name"><b>10. ไพ่สูง</b> <small>ไม่มีชุด วัดใบเลขใหญ่สุด</small></span><span class="cheat-chips"><i class="cc-s">A♠</i><i class="cc-h">J♥</i><i class="cc-d">9♦</i><i class="cc-c">5♣</i><i class="cc-s">2♠</i></span></div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full btn-sm" data-close-modal="modal-help" type="button">เข้าใจแล้ว ปิดหน้าต่าง</button>
+    </div>
+  </div>
+
+  <!-- Authentic Natural8 / GGPoker Hand History Modal (Street-by-Street + Hand List) -->
+  <div id="modal-history" class="modal-backdrop hidden">
+    <div class="modal-card modal-card-wide hh-modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">ประวัติการเล่น</h3>
+        <button class="close-btn" data-close-modal="modal-history" type="button" aria-label="ปิด">
+          <svg class="ico-sm"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="segmented seg-compact">
+        <button id="hh-tab-detail" class="seg-btn active" type="button">รายละเอียดตา</button>
+        <button id="hh-tab-list" class="seg-btn" type="button">รายการทุกตา</button>
+      </div>
+
+      <!-- Detail View (Street-by-Street Natural8 Breakdown) -->
+      <div id="hh-detail-pane" class="hh-pane">
+        <div class="hh-nav-bar">
+          <button id="hh-prev-btn" class="hh-nav-btn" type="button" aria-label="ตาก่อนหน้า">
+            <svg class="ico-sm"><use href="#i-chev-l"/></svg>
+          </button>
+          <div class="hh-nav-center">
+            <span id="hh-hand-title" class="hh-hand-title">ตา #0</span>
+            <span id="hh-hand-meta" class="hh-hand-meta"></span>
+          </div>
+          <button id="hh-next-btn" class="hh-nav-btn" type="button" aria-label="ตาถัดไป">
+            <svg class="ico-sm"><use href="#i-chev-r"/></svg>
+          </button>
+        </div>
+
+        <div id="hh-detail-content" class="hh-scroll-body"></div>
+      </div>
+
+      <!-- Session Hand List View -->
+      <div id="hh-list-pane" class="hh-pane hidden">
+        <div id="hh-list-content" class="hh-scroll-body hh-list-stack"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Natural8 Clean Big-Card Live River Squeeze Overlay (Zero Text Clutter, 360-Degree Peel!) -->
+  <div id="river-squeeze-overlay" class="rsq-overlay hidden">
+    <div id="rsq-spectator-pill" class="rsq-spectator-pill hidden">
+      <img id="rsq-avatar" class="rsq-avatar" src="/avatars/av-1.svg" alt="" />
+      <span id="rsq-title" class="rsq-spectator-name"></span>
+    </div>
+
+    <div class="rsq-card-wrap">
+      <div id="rsq-card-stage" class="rsq-card-stage">
+        <div id="rsq-card-face" class="rsq-card-face"></div>
+        <div id="rsq-card-back" class="rsq-card-back">
+          <div class="pcard back rsq-back-inner"></div>
+        </div>
+      </div>
+      <button id="btn-rsq-open" class="n8-open-btn hidden" type="button">เปิดไพ่</button>
+    </div>
+  </div>
+
+  <!-- Host Rebuy Approval Banner (Top-level above modals so Host never misses a request!) -->
+  <div id="host-rebuy-bar" class="host-rebuy-bar hidden"></div>
+  <div id="screen-fx-layer" class="screen-fx-layer" aria-hidden="true"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/sound.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
