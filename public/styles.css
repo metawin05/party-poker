@@ -3896,11 +3896,16 @@ select,
 
 /* ==================== AUTHENTIC NATURAL8 / GGPOKER HAND HISTORY UI ==================== */
 .hh-modal-card {
+  height: min(86dvh, 720px);
   max-height: min(86dvh, 720px);
   display: flex;
   flex-direction: column;
   gap: 11px;
   overflow: hidden;
+}
+.hh-modal-card > .modal-header,
+.hh-modal-card > .segmented {
+  flex-shrink: 0;
 }
 
 .hh-pane {
@@ -3908,11 +3913,13 @@ select,
   flex-direction: column;
   gap: 10px;
   min-height: 0;
-  flex: 1;
+  flex: 1 1 auto;
+  overflow: hidden;
 }
 .hh-pane.hidden { display: none; }
 
 .hh-nav-bar {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3960,12 +3967,19 @@ select,
 
 .hh-scroll-body {
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding-right: 2px;
+  padding-right: 4px;
+  padding-bottom: 6px;
   min-height: 0;
-  flex: 1;
+  flex: 1 1 auto;
+}
+.hh-scroll-body > * {
+  flex-shrink: 0;
 }
 
 /* Top Hand Summary Card (Board + Hero Cards + Pot + Net) */

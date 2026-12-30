@@ -3629,6 +3629,7 @@
   // ==================== AUTHENTIC NATURAL8 / GGPOKER HAND HISTORY MODAL ====================
   let hhHands = [];
   let hhSelectedHandNum = null;
+  let hhLastRenderedHandNum = null;
   let hhActiveTab = 'detail'; // 'detail' | 'list'
 
   function renderHhMiniCard(card, small = false) {
@@ -3832,7 +3833,11 @@
       `);
     }
 
+    const prevDetailScroll = hhLastRenderedHandNum === hand.handNumber ? detailEl.scrollTop : 0;
+    const prevListScroll = listEl.scrollTop;
+    hhLastRenderedHandNum = hand.handNumber;
     detailEl.innerHTML = sections.join('');
+    detailEl.scrollTop = prevDetailScroll;
 
     // Render Session Hand List View
     listEl.innerHTML = hhHands
@@ -3886,6 +3891,7 @@
         renderHandHistoryUI();
       });
     });
+    listEl.scrollTop = prevListScroll;
   }
 
   function fetchAndRenderHandHistory(selectLatest = false) {
