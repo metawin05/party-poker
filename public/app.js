@@ -10,7 +10,7 @@
   // Opponents straddle the OUTER brown wooden rail (x ~ 0% / 100%, top y ~ 1-2%), leaving the green felt wide open for board cards & chips!
   const N8_SEAT_LAYOUTS = {
     1: [
-      { x: 50, y: 2, bx: 50, by: 16.5, dx: 69, dy: 12 }
+      { x: 50, y: 2, bx: 50, by: 22, dx: 69, dy: 12 }
     ],
     2: [
       { x: 3, y: 21, bx: 22, by: 26, dx: 24, dy: 16 },
@@ -18,7 +18,7 @@
     ],
     3: [
       { x: 0, y: 72, bx: 21, by: 69, dx: 21, dy: 80 },
-      { x: 50, y: 2, bx: 50, by: 16.5, dx: 69, dy: 12 },
+      { x: 50, y: 2, bx: 50, by: 22, dx: 69, dy: 12 },
       { x: 100, y: 72, bx: 79, by: 69, dx: 79, dy: 80 }
     ],
     4: [
@@ -30,36 +30,36 @@
     5: [
       { x: 0, y: 74, bx: 21, by: 70, dx: 22, dy: 82 },
       { x: 0, y: 22, bx: 20, by: 26, dx: 22, dy: 17 },
-      { x: 50, y: 1, bx: 50, by: 16, dx: 69, dy: 12 },
+      { x: 50, y: 1, bx: 50, by: 22, dx: 69, dy: 12 },
       { x: 100, y: 22, bx: 80, by: 26, dx: 78, dy: 17 },
       { x: 100, y: 74, bx: 79, by: 70, dx: 78, dy: 82 }
     ],
     6: [
       { x: 2, y: 75, bx: 22, by: 71, dx: 23, dy: 82 },
       { x: -1, y: 26, bx: 20, by: 30, dx: 21, dy: 22 },
-      { x: 27, y: 4, bx: 35, by: 17, dx: 44, dy: 12 },
-      { x: 73, y: 4, bx: 65, by: 17, dx: 56, dy: 12 },
+      { x: 27, y: 4, bx: 36, by: 21, dx: 44, dy: 12 },
+      { x: 73, y: 4, bx: 64, by: 21, dx: 56, dy: 12 },
       { x: 101, y: 26, bx: 80, by: 30, dx: 79, dy: 22 },
       { x: 98, y: 75, bx: 78, by: 71, dx: 77, dy: 82 }
     ],
     7: [
       { x: 4, y: 76, bx: 23, by: 72, dx: 24, dy: 83 },
-      { x: -1, y: 28, bx: 20, by: 31, dx: 21, dy: 23 },
-      { x: 21, y: 8, bx: 31, by: 19, dx: 38, dy: 15 },
-      { x: 50, y: 1, bx: 50, by: 16, dx: 66, dy: 11 },
-      { x: 79, y: 8, bx: 69, by: 19, dx: 62, dy: 15 },
-      { x: 101, y: 28, bx: 80, by: 31, dx: 79, dy: 23 },
+      { x: -1, y: 32, bx: 21, by: 38, dx: 21, dy: 46 },
+      { x: 22, y: 6, bx: 34, by: 27, dx: 37, dy: 19 },
+      { x: 50, y: 1, bx: 50, by: 22, dx: 66, dy: 11 },
+      { x: 78, y: 6, bx: 66, by: 27, dx: 63, dy: 19 },
+      { x: 101, y: 32, bx: 79, by: 38, dx: 79, dy: 46 },
       { x: 96, y: 76, bx: 77, by: 72, dx: 76, dy: 83 }
     ],
     8: [
-      { x: 12, y: 82, bx: 29, by: 77, dx: 28, dy: 87 },
-      { x: -1, y: 64, bx: 21, by: 63, dx: 20, dy: 70 },
+      { x: 14, y: 82, bx: 35, by: 78, dx: 42, dy: 87 },
+      { x: -1, y: 58, bx: 20, by: 67, dx: 20, dy: 74 },
       { x: -1, y: 24, bx: 21, by: 28, dx: 20, dy: 20 },
-      { x: 27, y: 4, bx: 34, by: 17, dx: 44, dy: 12 },
-      { x: 73, y: 4, bx: 66, by: 17, dx: 56, dy: 12 },
+      { x: 27, y: 4, bx: 36, by: 21, dx: 44, dy: 12 },
+      { x: 73, y: 4, bx: 64, by: 21, dx: 56, dy: 12 },
       { x: 101, y: 24, bx: 79, by: 28, dx: 80, dy: 20 },
-      { x: 101, y: 64, bx: 79, by: 63, dx: 80, dy: 70 },
-      { x: 88, y: 82, bx: 71, by: 77, dx: 72, dy: 87 }
+      { x: 101, y: 58, bx: 80, by: 67, dx: 80, dy: 74 },
+      { x: 86, y: 82, bx: 65, by: 78, dx: 58, dy: 87 }
     ]
   };
 
