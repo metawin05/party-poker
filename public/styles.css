@@ -9,14 +9,14 @@
   --border-strong: rgba(255, 255, 255, 0.16);
   --border-top-shine: rgba(255, 255, 255, 0.18);
 
-  /* Real N8 Signature Felt (Deep Matte Teal-Green from Reference Image 2) */
-  --felt-spot: #1d644f;
-  --felt-mid: #144d3c;
-  --felt-edge: #0c3127;
-  --rail-top: #523b2c;
-  --rail-mid: #32231a;
-  --rail-bot: #1a120d;
-  --rail-trim: rgba(240, 200, 110, 0.25);
+  /* Real N8 Signature Emerald Felt & Warm Satin Bronze-Walnut Rail (Matched to N8 Video!) */
+  --felt-spot: #267047;
+  --felt-mid: #195334;
+  --felt-edge: #0d321f;
+  --rail-top: #9d7d63;
+  --rail-mid: #6b503c;
+  --rail-bot: #34251b;
+  --rail-trim: rgba(246, 214, 152, 0.28);
 
   /* N8 Ice-Blue Stack & Ruby Action Buttons (from Reference Images 1-3) */
   --n8-stack-blue: #98d8ff;
@@ -1361,8 +1361,9 @@ select,
   width: 54px;
   height: 76px;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid transparent;
+  background: transparent;
+  pointer-events: none;
 }
 
 .community-cards .pcard,
@@ -1689,6 +1690,10 @@ select,
   width: 33px;
   height: 33px;
   display: block;
+}
+
+.pcard-rank-lg {
+  display: none;
 }
 
 /* Mini Cards on Opponent Seats */
@@ -3360,7 +3365,7 @@ select,
 
 /* Iconic N8 Dramatic Slow River Peel/Squeeze Animation */
 .pcard-3d-wrap.board-flip.is-river-sweat .pcard-3d-inner {
-  animation: n8RiverPeel var(--flip-dur, 1280ms) cubic-bezier(0.25, 0.85, 0.25, 1) var(--flip-delay, 180ms) both;
+  animation: n8RiverPeel var(--flip-dur, 1020ms) cubic-bezier(0.25, 0.85, 0.25, 1) var(--flip-delay, 140ms) both;
 }
 
 @keyframes n8RiverPeel {
@@ -3535,13 +3540,13 @@ select,
 .pcard-3d-wrap.flop-slot-2 { z-index: 1; }
 
 .pcard-3d-wrap.flop-slot-0 .pcard-3d-inner {
-  animation: n8FlopCard0 var(--flip-dur, 640ms) cubic-bezier(0.22, 0.85, 0.3, 1) both;
+  animation: n8FlopCard0 var(--flip-dur, 540ms) cubic-bezier(0.22, 0.85, 0.3, 1) both;
 }
 .pcard-3d-wrap.flop-slot-1 .pcard-3d-inner {
-  animation: n8FlopCard1 var(--flip-dur, 640ms) cubic-bezier(0.22, 0.85, 0.3, 1) both;
+  animation: n8FlopCard1 var(--flip-dur, 540ms) cubic-bezier(0.22, 0.85, 0.3, 1) both;
 }
 .pcard-3d-wrap.flop-slot-2 .pcard-3d-inner {
-  animation: n8FlopCard2 var(--flip-dur, 640ms) cubic-bezier(0.22, 0.85, 0.3, 1) both;
+  animation: n8FlopCard2 var(--flip-dur, 540ms) cubic-bezier(0.22, 0.85, 0.3, 1) both;
 }
 
 /* Card 1 (leftmost): flips face-up in slot 1 */
@@ -3600,7 +3605,7 @@ select,
 
 /* 1b. Turn (4th) & River (5th) Single Card Deal: Clean in-place 3D card flip! */
 .pcard-3d-wrap.board-flip .pcard-3d-inner {
-  animation: n8BoardFlip var(--flip-dur, 540ms) cubic-bezier(0.22, 0.85, 0.3, 1) var(--flip-delay, 0ms) both;
+  animation: n8BoardFlip var(--flip-dur, 460ms) cubic-bezier(0.22, 0.85, 0.3, 1) var(--flip-delay, 0ms) both;
 }
 
 .pcard-3d-wrap.board-flip.is-runout-card .pcard-3d-front .pcard,
@@ -4751,10 +4756,14 @@ select,
   .n8-seat-cards:not(.is-revealed) .pcard-3d-wrap.mini,
   .dense-seats .n8-seat-cards:not(.is-revealed) .pcard.mini { width: 21px; height: 29px; }
 
-  /* Showdown cards stay readable */
+  /* Showdown cards stay big, bold & instantly readable on phones */
   .n8-seat-cards.is-revealed .pcard.mini,
   .n8-seat-cards.is-revealed .pcard-3d-wrap.mini,
-  .dense-seats .n8-seat-cards.is-revealed .pcard.mini { width: 34px; height: 47px; }
+  .dense-seats .n8-seat-cards.is-revealed .pcard.mini { width: 42px; height: 58px; }
+  .n8-seat-cards.is-revealed .pcard.mini .pcard-top-row { width: 16px; }
+  .n8-seat-cards.is-revealed .pcard.mini .pcard-rank { font-size: 19px; font-weight: 800; }
+  .n8-seat-cards.is-revealed .pcard.mini .pcard-suit-sm { width: 10px; height: 10px; }
+  .n8-seat-cards.is-revealed .pcard.mini .pcard-pip-lg { width: 20px; height: 20px; }
 
   .n8-plate-wrap { margin-top: -3px; }
   .n8-seat-header,
@@ -4773,13 +4782,13 @@ select,
   .community-cards .pcard-pip-lg { width: 23px; height: 23px; }
 
   /* Own hand */
-  .hero-dock { margin-top: -30px; gap: 7px; }
-  .flip-card, .flip-face .pcard { width: 56px; height: 78px; }
-  .flip-face .pcard .pcard-top-row { width: 21px; }
-  .flip-face .pcard .pcard-rank { font-size: 25px; }
-  .flip-face .pcard .pcard-suit-sm { width: 13px; height: 13px; }
-  .flip-face .pcard .pcard-pip-lg { width: 29px; height: 29px; }
-  .hero-avatar-bg { width: 42px; height: 42px; top: 22px; left: calc(50% - 74px); }
+  .hero-dock { margin-top: -24px; gap: 7px; }
+  .flip-card, .flip-face .pcard { width: 49px; height: 68px; }
+  .flip-face .pcard .pcard-top-row { width: 19px; }
+  .flip-face .pcard .pcard-rank { font-size: 22px; }
+  .flip-face .pcard .pcard-suit-sm { width: 11.5px; height: 11.5px; }
+  .flip-face .pcard .pcard-pip-lg { width: 25px; height: 25px; }
+  .hero-avatar-bg { width: 40px; height: 40px; top: 16px; left: calc(50% - 68px); }
   .hero-plate-wrap { width: 126px; margin-top: -10px; }
   .hero-name-line { font-size: 12px; padding: 2.5px 6px 1.5px; }
   .hero-stack-line { font-size: 14.5px; padding: 1.5px 6px 3.5px; }
@@ -4797,6 +4806,7 @@ select,
   .dense-seats .n8-avatar-ring { width: 38px; height: 38px; transform: translateX(-12px); }
   .n8-seat-top,
   .dense-seats .n8-seat-top { height: 38px; }
+  .hero-plate-wrap { width: 118px; }
 }
 
 @media (max-width: 480px) and (max-height: 680px) {
@@ -4804,10 +4814,10 @@ select,
   .community-cards .card-slot,
   .community-cards .pcard,
   .community-cards .pcard-3d-wrap { width: 38px; height: 55px; }
-  .flip-card, .flip-face .pcard { width: 50px; height: 70px; }
-  .flip-face .pcard .pcard-rank { font-size: 22px; }
-  .flip-face .pcard .pcard-pip-lg { width: 26px; height: 26px; }
-  .hero-avatar-bg { top: 14px; }
+  .flip-card, .flip-face .pcard { width: 44px; height: 62px; }
+  .flip-face .pcard .pcard-rank { font-size: 19.5px; }
+  .flip-face .pcard .pcard-pip-lg { width: 22px; height: 22px; }
+  .hero-avatar-bg { top: 11px; }
 }
 
 @media (max-width: 480px) {
@@ -4843,12 +4853,1171 @@ select,
 }
 
 @media (max-width: 480px) {
-  /* Raise panel stays clear of the player's own cards */
-  .n8-vraise-popover { width: 122px; padding: 7px; }
-  .n8-vraise-amt { font-size: 14.5px; }
+  /* Authentic N8 vertical raise popover sized cleanly for phones (clears Hero plate, Hero dial & lower-right seat) */
+  .n8-vraise-popover {
+    width: 112px;
+    padding: 6px;
+    gap: 6px;
+    border-radius: 13px;
+    bottom: calc(100% + 6px);
+  }
+  .n8-vraise-header { padding: 3.5px 5px 3.5px 8px; border-radius: 8px; }
+  .n8-vraise-amt { font-size: 14px; }
+  .n8-vraise-close { width: 20px; height: 20px; }
+  .n8-vraise-body { height: 144px; grid-template-columns: 1fr 32px; gap: 6px; }
+  .n8-vraise-presets { gap: 4px; }
+  .n8-vpreset { font-size: 11px; border-radius: 7px; padding: 0 3px; }
+  .n8-vstep-btn { width: 26px; height: 22px; font-size: 14px; border-radius: 6px; }
+  .n8-vslider-track { width: 11px; }
+  .n8-vslider-thumb { width: 22px; height: 22px; border-width: 2px; }
+
+  /* Keep Hero's circular countdown dial 100% visible on the left avatar slot while the right-side raise popover is open */
+  .hero-dock:has(#raise-panel:not(.hidden)) .hero-avatar-bg {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .hero-dock:has(#raise-panel:not(.hidden)) .hero-dial-timer {
+    right: auto;
+    left: calc(50% - 68px);
+    top: 16px;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    z-index: 16;
+  }
+  .hero-dock:has(#raise-panel:not(.hidden)) .hero-dial-num { font-size: 14px; }
+
+  /* Keep Hero's avatar out of the way when left-side All-In outs/equity callout is shown */
+  .hero-hand-row:has(.n8-outs-bubble, .n8-eq-callout) .hero-avatar-bg {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .n8-outs-bubble,
+  .n8-eq-callout { z-index: 22; }
+
+  /* Transient toast floats at top status bar so it never blocks Hero's name plate, chips, or hand strength */
+  .toast {
+    top: max(10px, env(safe-area-inset-top));
+    bottom: auto;
+    padding: 7px 14px;
+    font-size: 11.5px;
+  }
 
   /* Once hands are shown, old bet chips would sit on top of the result */
   #player-screen:has(.showdown-hand-pill) .n8-bet-pill,
   #player-screen:has(.n8-seat.is-winner) .n8-bet-pill,
   #player-screen:has(.n8-hero-pod.is-winner) .n8-bet-pill { display: none; }
+
+  /* Top-row bet chips hug close below their owner on tall phones so ownership is obvious */
+  .n8-bet-pill.is-top-seat { margin-top: -12px; }
+}
+
+@media (max-width: 380px) {
+  .n8-vraise-popover { width: 106px; padding: 5px; }
+}
+
+@media (max-width: 480px) and (max-height: 680px) {
+  .hero-dock:has(#raise-panel:not(.hidden)) .hero-dial-timer { top: 11px; }
+  .n8-vraise-body { height: 126px; }
+  .n8-seat-status { margin-top: 1px; }
+  .showdown-hand-pill { font-size: 8.5px; padding: 1px 5px; line-height: 1.2; }
+  .n8-bet-pill.is-top-seat { margin-top: 9px; }
+}
+
+@media (min-width: 481px) {
+  .flip-card, .flip-face .pcard { width: 64px; height: 90px; }
+  .flip-face .pcard .pcard-top-row { width: 24px; }
+  .flip-face .pcard .pcard-rank { font-size: 28px; }
+  .flip-face .pcard .pcard-suit-sm { width: 15px; height: 15px; }
+  .flip-face .pcard .pcard-pip-lg { width: 34px; height: 34px; }
+}
+
+/* ==================== NATURAL8 CARD FRONT & CARD BACK CUSTOMIZATION + MENU PICKERS ==================== */
+.card-style-grid {
+  display: grid;
+  gap: 6px;
+}
+.card-style-grid.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.card-style-grid.grid-5 { grid-template-columns: repeat(5, 1fr); }
+
+.card-style-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 4px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(18, 22, 30, 0.85);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s, transform 0.1s;
+}
+.card-style-btn:active { transform: scale(0.96); }
+.card-style-btn.active {
+  border-color: var(--gold-hi, #facc15);
+  background: rgba(250, 204, 21, 0.12);
+  color: #fde68a;
+}
+
+.cs-front-swatch,
+.cs-back-swatch {
+  width: 28px;
+  height: 38px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.cs-front-swatch b { font-family: 'Barlow Condensed', 'Inter', sans-serif; font-size: 15px; font-weight: 800; }
+.cs-front-swatch i { font-style: normal; font-size: 13px; margin-top: 1px; }
+
+.cs-f-classic4 { background: #ffffff; color: #1d64d8; border: 1px solid #cbd5e1; }
+.cs-f-full4 {
+  position: relative;
+  background: linear-gradient(180deg, #1b60c7 0%, #114396 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 2px 3px;
+}
+.cs-f-full4 .cs-f-corner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.92;
+}
+.cs-f-full4 .cs-f-corner b {
+  font-family: 'Barlow', 'Inter', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+.cs-f-full4 .cs-f-corner i {
+  font-style: normal;
+  font-size: 8px;
+  margin-top: 0;
+}
+.cs-f-full4 .cs-f-big {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  font-family: 'Barlow', 'Inter', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 0.86;
+}
+.cs-f-classic2 { background: #ffffff; color: #d92626; border: 1px solid #cbd5e1; }
+.cs-f-jumbo4   { background: #ffffff; color: #15803d; border: 1.5px solid #94a3b8; }
+.cs-f-jumbo4 b { font-size: 18px; }
+.cs-f-dark4    { background: linear-gradient(180deg, #272e3d, #171b24); color: #fb7185; border: 1px solid rgba(148, 163, 184, 0.45); }
+
+.cs-back-swatch { position: relative; border: 1.5px solid #fff; }
+.cs-b-blue {
+  background-color: #7ea8c9;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.28) 0 1.5px, transparent 1.5px 5px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.28) 0 1.5px, transparent 1.5px 5px),
+    radial-gradient(circle at 50% 45%, #9ec3df, #5b89ae);
+}
+.cs-b-crimson {
+  background-color: #8b2626;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(253,224,155,0.24) 0 1.5px, transparent 1.5px 5px),
+    repeating-linear-gradient(-45deg, rgba(253,224,155,0.24) 0 1.5px, transparent 1.5px 5px),
+    radial-gradient(circle at 50% 45%, #a83330, #5c1616);
+}
+.cs-b-gold {
+  border-color: #f6cf3e;
+  background-color: #16181f;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(246,207,62,0.34) 0 1.5px, transparent 1.5px 5px),
+    repeating-linear-gradient(-45deg, rgba(246,207,62,0.34) 0 1.5px, transparent 1.5px 5px),
+    radial-gradient(circle at 50% 45%, #2b2619, #0c0d12);
+}
+.cs-b-emerald {
+  background-color: #145c3c;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(254,243,199,0.24) 0 1.5px, transparent 1.5px 5px),
+    repeating-linear-gradient(-45deg, rgba(254,243,199,0.24) 0 1.5px, transparent 1.5px 5px),
+    radial-gradient(circle at 50% 45%, #1d7a50, #0d3d28);
+}
+.cs-b-royal {
+  background-color: #1e2a5a;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(191,219,254,0.26) 0 1.5px, transparent 1.5px 5px),
+    repeating-linear-gradient(-45deg, rgba(191,219,254,0.26) 0 1.5px, transparent 1.5px 5px),
+    radial-gradient(circle at 50% 45%, #2f438c, #121a3b);
+}
+
+.sfx-vol-range {
+  width: 100%;
+  accent-color: #f59e0b;
+  cursor: pointer;
+}
+
+/* Authentic Natural8 Full-Color 4-Suit Deck (Sleek tall Barlow numerals + crisp white suit + matte N8 colors!) */
+body[data-card-front="full4"] .pcard:not(.back) {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.38),
+    0 4px 12px rgba(0, 0, 0, 0.46);
+}
+body[data-card-front="full4"] .pcard.suit-s:not(.back),
+body[data-card-front="full4"] .out-mini-card.suit-s,
+body[data-card-front="full4"] .hh-mini-card.suit-s {
+  background: linear-gradient(180deg, #27272b 0%, #151518 100%);
+  color: #ffffff;
+}
+body[data-card-front="full4"] .pcard.suit-h:not(.back),
+body[data-card-front="full4"] .out-mini-card.suit-h,
+body[data-card-front="full4"] .hh-mini-card.suit-h {
+  background: linear-gradient(180deg, #b5181d 0%, #860e12 100%);
+  color: #ffffff;
+}
+body[data-card-front="full4"] .pcard.suit-d:not(.back),
+body[data-card-front="full4"] .out-mini-card.suit-d,
+body[data-card-front="full4"] .hh-mini-card.suit-d {
+  background: linear-gradient(180deg, #1b5ec4 0%, #104192 100%);
+  color: #ffffff;
+}
+body[data-card-front="full4"] .pcard.suit-c:not(.back),
+body[data-card-front="full4"] .out-mini-card.suit-c,
+body[data-card-front="full4"] .hh-mini-card.suit-c {
+  background: linear-gradient(180deg, #1b872d 0%, #105d1d 100%);
+  color: #ffffff;
+}
+body[data-card-front="full4"] .pcard .pcard-rank,
+body[data-card-front="full4"] .pcard .pcard-suit-sm,
+body[data-card-front="full4"] .pcard .pcard-rank-lg,
+body[data-card-front="full4"] .out-mini-card,
+body[data-card-front="full4"] .hh-mini-card {
+  color: #ffffff !important;
+}
+body[data-card-front="full4"] .pcard .pcard-pip-lg {
+  display: none !important;
+}
+body[data-card-front="full4"] .pcard .pcard-top-row {
+  display: inline-flex;
+  width: fit-content;
+  min-width: 15px;
+  gap: 2px;
+  align-items: center;
+}
+body[data-card-front="full4"] .pcard .pcard-rank {
+  font-family: 'Barlow', 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+body[data-card-front="full4"] .pcard.is-ten .pcard-rank {
+  letter-spacing: -0.07em;
+  transform: scaleX(0.86);
+  transform-origin: center top;
+}
+body[data-card-front="full4"] .pcard .pcard-suit-sm {
+  width: 12px;
+  height: 12px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+}
+body[data-card-front="full4"] .pcard .pcard-center-wrap {
+  right: 6px;
+  bottom: 6px;
+}
+body[data-card-front="full4"] .pcard .pcard-rank-lg {
+  display: block;
+  font-family: 'Barlow', 'Inter', sans-serif;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+body[data-card-front="full4"] .pcard.is-ten .pcard-rank-lg {
+  letter-spacing: -0.08em;
+  transform: scaleX(0.8);
+  transform-origin: right bottom;
+}
+
+/* Mobile / Base Hero Hole Cards (full4) */
+body[data-card-front="full4"] .flip-face .pcard .pcard-rank { font-size: 16px; }
+body[data-card-front="full4"] .flip-face .pcard .pcard-suit-sm { width: 12px; height: 12px; }
+body[data-card-front="full4"] .flip-face .pcard .pcard-center-wrap { right: 5px; bottom: 8px; }
+body[data-card-front="full4"] .flip-face .pcard .pcard-rank-lg { font-size: 35px; }
+
+/* Mobile / Base Revealed Showdown Opponent Cards (full4) */
+body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-top-row { width: fit-content; min-width: 12px; gap: 1px; }
+body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-rank { font-size: 12px; }
+body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-suit-sm { display: block; width: 9px; height: 9px; }
+body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-center-wrap { right: 3px; bottom: 4px; }
+body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-rank-lg { font-size: 23px; }
+
+/* River Squeeze Giant Card (full4) */
+body[data-card-front="full4"] .rsq-card-face .pcard-top-row { width: fit-content; min-width: 44px; gap: 4px; }
+body[data-card-front="full4"] .rsq-card-face .pcard-rank { font-size: clamp(36px, 10vw, 46px); }
+body[data-card-front="full4"] .rsq-card-face .pcard-suit-sm { width: clamp(26px, 7vw, 34px); height: clamp(26px, 7vw, 34px); }
+body[data-card-front="full4"] .rsq-card-face .pcard-center-wrap { right: 16px; bottom: 18px; }
+body[data-card-front="full4"] .rsq-card-face .pcard-rank-lg { font-size: clamp(86px, 24vw, 120px); }
+
+@media (max-width: 480px) {
+  body[data-card-front="full4"] .community-cards .pcard { padding: 3px 4px; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-top-row { min-width: 12px; gap: 1px; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-rank { font-size: 13px; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-suit-sm { width: 9.5px; height: 9.5px; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-center-wrap { right: 4px; bottom: 4px; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-rank-lg { font-size: 29px; }
+
+  body[data-card-front="full4"] .flip-face .pcard { padding: 3px 4px; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-top-row { min-width: 12px; gap: 1px; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-rank { font-size: 13.5px; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-suit-sm { width: 10px; height: 10px; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-center-wrap { right: 4px; bottom: 7px; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-rank-lg { font-size: 28px; }
+
+  body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-rank { font-size: 11px; }
+  body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-suit-sm { width: 8.5px; height: 8.5px; }
+  body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-rank-lg { font-size: 21px; }
+}
+
+/* Card Front Themes (Natural8 Jumbo 4-Color & Dark VIP 4-Color) */
+body[data-card-front="jumbo4"] .pcard:not(.back) .pcard-rank {
+  font-weight: 800;
+  transform: scale(1.13);
+  transform-origin: top left;
+}
+body[data-card-front="jumbo4"] .pcard:not(.back) .pcard-pip-lg {
+  transform: scale(1.08);
+}
+
+body[data-card-front="dark4"] {
+  --suit-spade: #f1f5f9;
+  --suit-heart: #fb7185;
+  --suit-diamond: #38bdf8;
+  --suit-club: #34d399;
+}
+body[data-card-front="dark4"] .pcard:not(.back) {
+  background: linear-gradient(180deg, #272e3c 0%, #171c26 100%);
+  border-color: rgba(148, 163, 184, 0.36);
+  box-shadow: 0 1px 0 #0f131a, 0 4px 12px rgba(0, 0, 0, 0.65);
+}
+body[data-card-front="dark4"] .out-mini-card,
+body[data-card-front="dark4"] .hh-mini-card {
+  background: #1d2330;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+/* Card Back Themes (blue = original default; crimson / gold / emerald / royal selectable!) */
+body[data-card-back="crimson"] .pcard.back {
+  background-color: #8b2626;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(253, 224, 155, 0.22) 0 1.5px, transparent 1.5px 6px),
+    repeating-linear-gradient(-45deg, rgba(253, 224, 155, 0.22) 0 1.5px, transparent 1.5px 6px),
+    radial-gradient(circle at 50% 45%, #a83330 0%, #5c1616 100%);
+  border-color: #f8e7c8;
+  box-shadow: 0 2px 0 #451010, 0 5px 12px rgba(0, 0, 0, 0.55);
+}
+body[data-card-back="crimson"] .pcard.back::after {
+  border-color: rgba(253, 224, 155, 0.48);
+}
+
+body[data-card-back="gold"] .pcard.back {
+  background-color: #15171e;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(246, 207, 62, 0.32) 0 1.5px, transparent 1.5px 6px),
+    repeating-linear-gradient(-45deg, rgba(246, 207, 62, 0.32) 0 1.5px, transparent 1.5px 6px),
+    radial-gradient(circle at 50% 45%, #2e2818 0%, #0b0c10 100%);
+  border-color: #f6cf3e;
+  box-shadow: 0 2px 0 #785908, 0 5px 12px rgba(0, 0, 0, 0.65);
+}
+body[data-card-back="gold"] .pcard.back::after {
+  border-color: rgba(246, 207, 62, 0.6);
+}
+
+body[data-card-back="emerald"] .pcard.back {
+  background-color: #145c3c;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(254, 243, 199, 0.24) 0 1.5px, transparent 1.5px 6px),
+    repeating-linear-gradient(-45deg, rgba(254, 243, 199, 0.24) 0 1.5px, transparent 1.5px 6px),
+    radial-gradient(circle at 50% 45%, #1d7a50 0%, #0c3b27 100%);
+  border-color: #f1f5f9;
+  box-shadow: 0 2px 0 #0a2e1f, 0 5px 12px rgba(0, 0, 0, 0.52);
+}
+body[data-card-back="emerald"] .pcard.back::after {
+  border-color: rgba(254, 243, 199, 0.45);
+}
+
+body[data-card-back="royal"] .pcard.back {
+  background-color: #1e2a5a;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(191, 219, 254, 0.25) 0 1.5px, transparent 1.5px 6px),
+    repeating-linear-gradient(-45deg, rgba(191, 219, 254, 0.25) 0 1.5px, transparent 1.5px 6px),
+    radial-gradient(circle at 50% 45%, #2f438c 0%, #121a3b 100%);
+  border-color: #e2e8f0;
+  box-shadow: 0 2px 0 #0f172a, 0 5px 12px rgba(0, 0, 0, 0.55);
+}
+body[data-card-back="royal"] .pcard.back::after {
+  border-color: rgba(191, 219, 254, 0.5);
+}
+
+/* ==================== NATURAL8 DESKTOP LAYOUT (>= 769px: Authentic N8 Proportions, Silhouette & Polish!) ==================== */
+@media (min-width: 769px) {
+  body[data-theme="green"] #player-screen {
+    background:
+      radial-gradient(ellipse 88% 76% at 50% 45%, #2b241f 0%, #171412 58%, #0b0a0a 100%);
+  }
+
+  #player-screen .hud-bar {
+    max-width: none;
+    padding: 10px 22px 4px;
+  }
+
+  /* True Natural8 Wide Oval Table + Hero Dock centered cleanly as ONE cohesive studio composition */
+  .n8-arena {
+    flex: 0 1 750px;
+    width: 100%;
+    max-width: 1580px;
+    height: min(750px, calc(100dvh - 96px));
+    margin: auto auto 0;
+    padding: 30px 92px 74px;
+    justify-content: center;
+  }
+
+  .n8-felt-oval {
+    width: 100%;
+    height: 100%;
+    max-width: 1280px;
+    max-height: 660px;
+    min-height: 390px;
+    border-radius: 50%;
+    padding: 23px;
+    background: linear-gradient(180deg, var(--rail-top) 0%, var(--rail-mid) 54%, var(--rail-bot) 100%);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.14),
+      0 28px 68px rgba(0, 0, 0, 0.85),
+      inset 0 2px 4px rgba(255, 255, 255, 0.28),
+      inset 0 -5px 10px rgba(0, 0, 0, 0.62);
+  }
+
+  .n8-felt-surface {
+    border-radius: 50%;
+    box-shadow:
+      inset 0 12px 30px rgba(0, 0, 0, 0.62),
+      inset 0 0 0 2px rgba(0, 0, 0, 0.45),
+      0 0 0 2px var(--rail-trim);
+  }
+
+  .n8-felt-surface::before {
+    inset: 24px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.09);
+  }
+
+  /* Subtle Natural8-style Center Felt Emblem Watermark behind the community board */
+  .felt-watermark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -44%);
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
+    color: rgba(255, 255, 255, 0.12);
+    font-family: 'Barlow', 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+  }
+  .felt-watermark::before {
+    content: 'PARTY POKER';
+    font-family: 'Barlow', 'Inter', sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.05;
+    color: rgba(255, 255, 255, 0.11);
+  }
+
+  /* Clean Natural8 Center Board (Sleek 1-Line Gold Pot Pill + Tall Elegant Cards + Chip Cluster) */
+  .n8-board-center {
+    gap: 9px;
+    transform: translateY(-6px);
+  }
+  .n8-board-center .pot-pill {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 7px;
+    padding: 4px 18px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+  .n8-board-center .pot-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #edd078;
+  }
+  .n8-board-center .pot-num {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #f8de7e;
+  }
+  .community-cards {
+    gap: 7px;
+  }
+  .community-cards .card-slot,
+  .community-cards .pcard,
+  .community-cards .pcard-3d-wrap {
+    width: 82px;
+    height: 126px;
+    border-radius: 7px;
+  }
+  .community-cards .pcard-top-row { width: 31px; }
+  .community-cards .pcard-rank { font-size: 38px; font-weight: 800; }
+  .community-cards .pcard-suit-sm { width: 18px; height: 18px; }
+  .community-cards .pcard-pip-lg { width: 44px; height: 44px; }
+  body[data-card-front="full4"] .community-cards .pcard { padding: 6px 7px; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-top-row { width: fit-content; min-width: 21px; gap: 3px; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-rank { font-size: 23px; font-weight: 600; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-suit-sm { width: 18px; height: 18px; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-center-wrap { right: 8px; bottom: 8px; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-rank-lg { font-size: 54px; font-weight: 600; }
+
+  /* Authentic Natural8 Opponent Pods: Big Centered Circular Avatar + Centered Cards + Sleek Trapezoid Plate! */
+  .n8-seat,
+  .dense-seats .n8-seat {
+    width: 138px;
+    transform: translate(-50%, -68px);
+  }
+  .n8-seat.is-turn,
+  .dense-seats .n8-seat.is-turn {
+    transform: translate(-50%, -68px) scale(1.04);
+  }
+  .n8-seat-top,
+  .dense-seats .n8-seat-top {
+    width: 100%;
+    height: 82px;
+  }
+  .n8-avatar-ring,
+  .dense-seats .n8-avatar-ring {
+    width: 82px;
+    height: 82px;
+    padding: 2px;
+    transform: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(148, 163, 184, 0.22));
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Centered 2 hidden hole cards tucked neatly over lower ~45% of avatar into the plate (avatar face still visible like N8!) */
+  .n8-seat-cards:not(.is-revealed) {
+    left: 50%;
+    right: auto;
+    bottom: -12px;
+    transform: translateX(-50%);
+    z-index: 3;
+  }
+  .n8-seat-cards:not(.is-revealed) .pcard.mini,
+  .n8-seat-cards:not(.is-revealed) .pcard-3d-wrap.mini,
+  .dense-seats .n8-seat-cards:not(.is-revealed) .pcard.mini {
+    width: 40px;
+    height: 52px;
+    border-radius: 5px;
+  }
+
+  /* Sleek tall N8 Showdown revealed opponent cards (centered cleanly over plate!) */
+  .n8-seat-cards.is-revealed {
+    left: 50%;
+    right: auto;
+    bottom: 2px;
+    z-index: 3;
+    transform: translateX(-50%);
+  }
+  .n8-seat-cards.is-revealed .pcard.mini,
+  .n8-seat-cards.is-revealed .pcard-3d-wrap.mini,
+  .dense-seats .n8-seat-cards.is-revealed .pcard.mini {
+    width: 60px;
+    height: 92px;
+    border-radius: 6px;
+  }
+  .n8-seat-cards.is-revealed .pcard.mini .pcard-top-row { width: 24px; }
+  .n8-seat-cards.is-revealed .pcard.mini .pcard-rank { font-size: 28px; font-weight: 800; }
+  .n8-seat-cards.is-revealed .pcard.mini .pcard-suit-sm { width: 13px; height: 13px; }
+  .n8-seat-cards.is-revealed .pcard.mini .pcard-pip-lg { width: 32px; height: 32px; }
+  body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini { padding: 4px 5px; }
+  body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-top-row { width: fit-content; min-width: 16px; gap: 2px; }
+  body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-rank { font-size: 16px; font-weight: 600; }
+  body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-suit-sm { width: 13px; height: 13px; }
+  body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-center-wrap { right: 5px; bottom: 5px; }
+  body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-rank-lg { font-size: 38px; font-weight: 600; }
+
+  .n8-plate-wrap {
+    margin-top: -12px;
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.58);
+  }
+  .n8-seat-plate {
+    background: linear-gradient(180deg, rgba(28, 31, 37, 0.97) 0%, rgba(12, 14, 18, 0.99) 100%);
+  }
+  .n8-seat-header,
+  .dense-seats .n8-seat-header {
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 3.5px 8px 2.5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .n8-seat-stack,
+  .dense-seats .n8-seat-stack {
+    font-size: 16px;
+    font-weight: 700;
+    padding: 2.5px 8px 4.5px;
+  }
+  .n8-action-strip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1.5px 6px 2px;
+  }
+  .n8-seat .n8-win-badge:not(.hero-win-badge) { display: none; }
+
+  .n8-bet-pill { z-index: 7; }
+  .n8-chip-stack { width: 25px; height: 25px; }
+  .n8-bet-val { font-size: 12.5px; font-weight: 700; padding: 1px 8px; }
+  .dealer-puck { width: 24px; height: 24px; font-size: 12.5px; }
+  .n8-hero-bet-anchor { bottom: 13%; }
+
+  /* Bottom-Center Natural8 Hero Seat: Big Centered Fanned Hole Cards tucked cleanly into Trapezoid Plate! */
+  .hero-dock {
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    max-width: none;
+    margin: -158px auto auto;
+    padding: 0 24px 12px;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .hero-hand-row {
+    max-width: 580px;
+    margin: 0 auto;
+    pointer-events: none;
+  }
+  .hero-left-slot,
+  .n8-hero-pod,
+  .hero-right-controls {
+    pointer-events: auto;
+  }
+
+  /* Locked Hero pod height so Fold / Win action strip expands downward with 0.0px table jump! */
+  .n8-hero-pod {
+    width: 172px;
+    height: 224px;
+    justify-content: flex-start;
+  }
+  .flip-card, .flip-face .pcard { width: 72px; height: 110px; border-radius: 7px; }
+  .flip-face .pcard .pcard-top-row { width: 27px; }
+  .flip-face .pcard .pcard-rank { font-size: 34px; font-weight: 800; }
+  .flip-face .pcard .pcard-suit-sm { width: 16px; height: 16px; }
+  .flip-face .pcard .pcard-pip-lg { width: 40px; height: 40px; }
+  body[data-card-front="full4"] .flip-face .pcard { padding: 5px 6px; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-top-row { width: fit-content; min-width: 19px; gap: 2.5px; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-rank { font-size: 20px; font-weight: 600; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-suit-sm { width: 15px; height: 15px; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-center-wrap { right: 6px; bottom: 16px; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-rank-lg { font-size: 44px; font-weight: 600; }
+
+  /* Natural8 Hero Avatar sits centered behind the plate (shows cleanly between hands, hides cleanly behind Hero's cards!) */
+  .hero-avatar-bg {
+    width: 78px;
+    height: 78px;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.95;
+    border-width: 2px;
+    transition: opacity 0.2s ease;
+  }
+  .peek-stage.peeking .hero-avatar-bg,
+  .hero-hand-row:has(.n8-outs-bubble, .n8-eq-callout) .hero-avatar-bg {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hero-plate-wrap {
+    width: 160px;
+    margin-top: -15px;
+    background: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
+  }
+  .hero-plate {
+    background: linear-gradient(180deg, rgba(28, 31, 37, 0.98) 0%, rgba(11, 13, 17, 0.99) 100%);
+  }
+  .hero-name-line { font-size: 14px; font-weight: 700; padding: 3.5px 8px 2px; color: #f5b44b; }
+  .hero-stack-line { font-size: 17.5px; font-weight: 700; padding: 2px 8px 4.5px; color: #e2e8f0; }
+  .peek-caption {
+    margin-top: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2.5px 14px;
+    background: rgba(0, 0, 0, 0.78);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .hero-dial-timer {
+    top: 28px;
+    right: -48px;
+    width: 42px;
+    height: 42px;
+  }
+  .hero-dial-num { font-size: 15px; }
+
+  /* Bottom-Right Sleek Low-Profile N8 PC Action & Bet-Sizing Deck (Matched to N8 Video & Screenshots!) */
+  #player-screen .action-bar {
+    position: fixed;
+    right: 22px;
+    bottom: 14px;
+    width: clamp(388px, 32vw, 444px);
+    max-width: calc(50vw - 115px);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    pointer-events: auto;
+    z-index: 35;
+  }
+
+  #player-screen .n8-vraise-popover {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: rgba(16, 18, 22, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "presets presets"
+      "amount slider";
+    align-items: center;
+    gap: 6px 9px;
+    animation: none;
+  }
+  #player-screen .n8-vraise-popover.hidden {
+    display: none;
+  }
+  #player-screen .n8-vraise-body {
+    display: contents;
+    height: auto;
+  }
+
+  #player-screen .n8-vraise-presets {
+    grid-area: presets;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: stretch;
+    gap: 4px;
+  }
+  #player-screen .n8-vpreset {
+    flex: 1;
+    min-height: 26px;
+    padding: 2px 5px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 5px;
+    background: linear-gradient(180deg, rgba(46, 50, 58, 0.95), rgba(30, 33, 39, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  #player-screen .n8-vraise-header {
+    grid-area: amount;
+    min-width: 72px;
+    justify-content: center;
+    padding: 3px 9px;
+    border-radius: 5px;
+    background: rgba(8, 10, 14, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  #player-screen .n8-vraise-amt { font-size: 15px; color: #f8fafc; }
+  #player-screen .n8-vraise-close { display: none; }
+
+  #player-screen .n8-vslider-col {
+    grid-area: slider;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 7px;
+  }
+  #player-screen .n8-vstep-btn {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  #player-screen .n8-vslider-track {
+    flex: 1;
+    width: auto;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  #player-screen .n8-vslider-fill {
+    left: 0;
+    top: 0;
+    bottom: 0;
+    right: auto;
+    height: 100%;
+    background: linear-gradient(90deg, #b83333 0%, #f59e0b 65%, #fde047 100%);
+  }
+  #player-screen .n8-vslider-thumb {
+    top: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border-width: 2px;
+  }
+
+  #player-screen .action-grid { gap: 8px; }
+  #player-screen .action-grid .btn {
+    min-height: 58px;
+    border-radius: 7px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 4px 12px rgba(0, 0, 0, 0.55);
+  }
+  #player-screen .action-grid .act-btn-label { font-size: 13.5px; font-weight: 700; }
+  #player-screen .action-grid .act-btn-amt { font-size: 17px; font-weight: 800; }
+
+  #player-screen .n8-preaction-row,
+  #player-screen #next-hand-row,
+  #player-screen #busted-rebuy-row,
+  #player-screen .status-pill {
+    width: 276px;
+    margin-left: auto;
+  }
+  #player-screen .n8-pre-btn {
+    min-height: 44px;
+    border-radius: 6px;
+    background: rgba(18, 20, 25, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .toast {
+    top: 14px;
+    bottom: auto;
+    padding: 8px 18px;
+    font-size: 13px;
+  }
+}
+
+/* Wide Desktop Monitors (>= 1440px, e.g. 1920x1080): True Natural8 Wide Studio Proportions! */
+@media (min-width: 1440px) {
+  .n8-arena {
+    flex: 0 1 810px;
+    max-width: 1700px;
+    height: min(810px, calc(100dvh - 88px));
+    padding: 32px 98px 78px;
+  }
+  .n8-felt-oval {
+    max-width: 1380px;
+    max-height: 700px;
+    padding: 25px;
+  }
+  .felt-watermark::before { font-size: 54px; }
+  .felt-watermark { font-size: 18px; }
+
+  .community-cards { gap: 8px; }
+  .community-cards .card-slot,
+  .community-cards .pcard,
+  .community-cards .pcard-3d-wrap {
+    width: 88px;
+    height: 136px;
+    border-radius: 8px;
+  }
+  .community-cards .pcard-top-row { width: 34px; }
+  .community-cards .pcard-rank { font-size: 40px; }
+  .community-cards .pcard-suit-sm { width: 20px; height: 20px; }
+  .community-cards .pcard-pip-lg { width: 48px; height: 48px; }
+  body[data-card-front="full4"] .community-cards .pcard { padding: 7px 8px; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-top-row { min-width: 23px; gap: 3px; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-rank { font-size: 25px; font-weight: 600; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-suit-sm { width: 20px; height: 20px; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-center-wrap { right: 9px; bottom: 9px; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-rank-lg { font-size: 58px; font-weight: 600; }
+
+  .n8-seat,
+  .dense-seats .n8-seat {
+    width: 148px;
+    transform: translate(-50%, -74px);
+  }
+  .n8-seat.is-turn,
+  .dense-seats .n8-seat.is-turn {
+    transform: translate(-50%, -74px) scale(1.04);
+  }
+  .n8-seat-top,
+  .dense-seats .n8-seat-top { height: 90px; }
+  .n8-avatar-ring,
+  .dense-seats .n8-avatar-ring { width: 90px; height: 90px; transform: none; }
+  .n8-seat-cards:not(.is-revealed) { bottom: -14px; }
+  .n8-seat-cards:not(.is-revealed) .pcard.mini,
+  .n8-seat-cards:not(.is-revealed) .pcard-3d-wrap.mini,
+  .dense-seats .n8-seat-cards:not(.is-revealed) .pcard.mini { width: 44px; height: 56px; }
+  .n8-seat-cards.is-revealed .pcard.mini,
+  .n8-seat-cards.is-revealed .pcard-3d-wrap.mini,
+  .dense-seats .n8-seat-cards.is-revealed .pcard.mini { width: 66px; height: 100px; border-radius: 7px; }
+  .n8-seat-cards.is-revealed .pcard.mini .pcard-rank { font-size: 30px; }
+  .n8-seat-cards.is-revealed .pcard.mini .pcard-suit-sm { width: 15px; height: 15px; }
+  .n8-seat-cards.is-revealed .pcard.mini .pcard-pip-lg { width: 36px; height: 36px; }
+  body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-rank { font-size: 18px; font-weight: 600; }
+  body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-suit-sm { width: 15px; height: 15px; }
+  body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-rank-lg { font-size: 42px; font-weight: 600; }
+
+  .hero-dock { margin: -162px auto auto; }
+  .n8-hero-pod { width: 180px; height: 230px; }
+  .hero-plate-wrap { width: 168px; }
+  .flip-card, .flip-face .pcard { width: 78px; height: 118px; border-radius: 7px; }
+  .flip-face .pcard .pcard-top-row { width: 30px; }
+  .flip-face .pcard .pcard-rank { font-size: 37px; }
+  .flip-face .pcard .pcard-suit-sm { width: 18px; height: 18px; }
+  .flip-face .pcard .pcard-pip-lg { width: 44px; height: 44px; }
+  body[data-card-front="full4"] .flip-face .pcard { padding: 6px 7px; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-rank { font-size: 22px; font-weight: 600; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-suit-sm { width: 17px; height: 17px; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-center-wrap { right: 7px; bottom: 18px; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-rank-lg { font-size: 48px; font-weight: 600; }
+
+  .hero-avatar-bg { width: 84px; height: 84px; top: 24px; left: 50%; transform: translateX(-50%); }
+  .hero-dial-timer { top: 32px; right: -52px; width: 44px; height: 44px; }
+  #player-screen .action-bar { right: 26px; bottom: 18px; width: clamp(404px, 31vw, 460px); }
+}
+
+/* Compact laptop / narrow desktop split-pane fine-tuning (769px - 1080px) */
+@media (min-width: 769px) and (max-width: 1080px) {
+  .n8-arena {
+    flex: 0 1 560px;
+    height: min(560px, calc(100dvh - 100px));
+    padding: 24px 62px 68px;
+  }
+  .n8-felt-oval { max-height: 500px; }
+  .n8-seat,
+  .dense-seats .n8-seat {
+    width: 108px;
+    transform: translate(-50%, -50px);
+  }
+  .n8-seat.is-turn,
+  .dense-seats .n8-seat.is-turn {
+    transform: translate(-50%, -50px) scale(1.04);
+  }
+  .n8-seat-top,
+  .dense-seats .n8-seat-top { height: 58px; }
+  .n8-avatar-ring,
+  .dense-seats .n8-avatar-ring { width: 58px; height: 58px; transform: none; }
+  .n8-seat-cards:not(.is-revealed) .pcard.mini,
+  .n8-seat-cards:not(.is-revealed) .pcard-3d-wrap.mini,
+  .dense-seats .n8-seat-cards:not(.is-revealed) .pcard.mini { width: 32px; height: 44px; }
+  .n8-seat-cards.is-revealed .pcard.mini,
+  .n8-seat-cards.is-revealed .pcard-3d-wrap.mini,
+  .dense-seats .n8-seat-cards.is-revealed .pcard.mini { width: 48px; height: 72px; }
+  .n8-seat-cards.is-revealed .pcard.mini .pcard-rank { font-size: 22px; }
+  .n8-seat-cards.is-revealed .pcard.mini .pcard-pip-lg { width: 25px; height: 25px; }
+  body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-rank { font-size: 13px; }
+  body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-suit-sm { width: 10px; height: 10px; }
+  body[data-card-front="full4"] .n8-seat-cards.is-revealed .pcard.mini .pcard-rank-lg { font-size: 29px; }
+  .n8-seat-header,
+  .dense-seats .n8-seat-header { font-size: 12px; padding: 2px 6px 1.5px; }
+  .n8-seat-stack,
+  .dense-seats .n8-seat-stack { font-size: 14px; padding: 1.5px 6px 3px; }
+  .n8-chip-stack { width: 22px; height: 22px; }
+  .n8-bet-val { font-size: 11.5px; padding: 1px 7px; }
+  #player-screen .action-bar { right: 14px; bottom: 12px; width: 332px; }
+  #player-screen .action-grid .btn { min-height: 52px; }
+  .community-cards .card-slot,
+  .community-cards .pcard,
+  .community-cards .pcard-3d-wrap { width: 64px; height: 98px; }
+  .community-cards .pcard-rank { font-size: 28px; }
+  .community-cards .pcard-pip-lg { width: 34px; height: 34px; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-rank { font-size: 18px; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-suit-sm { width: 14px; height: 14px; }
+  body[data-card-front="full4"] .community-cards .pcard .pcard-rank-lg { font-size: 42px; }
+  .hero-dock { margin: -138px auto auto; }
+  .n8-hero-pod { height: 196px; }
+  .flip-card, .flip-face .pcard { width: 60px; height: 90px; }
+  .flip-face .pcard .pcard-rank { font-size: 26px; }
+  .flip-face .pcard .pcard-pip-lg { width: 32px; height: 32px; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-rank { font-size: 16px; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-suit-sm { width: 13px; height: 13px; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-center-wrap { right: 5px; bottom: 14px; }
+  body[data-card-front="full4"] .flip-face .pcard .pcard-rank-lg { font-size: 36px; }
+  .hero-avatar-bg { width: 60px; height: 60px; left: 50%; top: 18px; transform: translateX(-50%); }
+  .hero-dock:has(#raise-panel:not(.hidden)) .hero-dial-timer {
+    right: auto;
+    left: calc(50% - 88px);
+    top: 26px;
+    transform: translateX(-50%);
+  }
+}
+
+/* ==================== ZERO-SHIFT TURN & FOLD STABILITY (0px jump on turn start/end/fold) ==================== */
+.n8-hero-pod.is-turn .hero-plate-wrap,
+.n8-hero-pod.is-winner .hero-plate-wrap {
+  padding: 1.5px;
+  box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.9);
+}
+
+#hero-timebar-row {
+  height: 9px;
+  margin-top: 4px;
+}
+#hero-timebar-row.hidden {
+  display: flex !important;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  /* Fixed Hero pod height prevents table jumping up when #my-action-strip ("หมอบ"/"ชนะ") appears inside .hero-plate */
+  .n8-hero-pod {
+    height: 158px;
+    justify-content: flex-start;
+  }
+  #player-screen .action-bar {
+    height: 54px;
+    justify-content: center;
+  }
+  #player-screen .action-grid .btn,
+  #player-screen .n8-pre-btn,
+  #player-screen #status-bar-pill,
+  #player-screen #next-hand-row .btn,
+  #player-screen #busted-rebuy-row .btn {
+    height: 52px;
+    min-height: 52px;
+    padding-top: 0;
+    padding-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #player-screen .action-grid .btn {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) and (max-height: 680px) {
+  /* Reclaim vertical room eaten by Safari/Chrome URL bar & bottom browser toolbar */
+  #player-screen .hud-bar { padding: 5px 10px 2px; }
+  .n8-arena { padding-top: 26px; padding-bottom: 2px; }
+  .n8-board-center { gap: 4px; }
+  .n8-board-center .pot-pill {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    padding: 3px 12px;
+  }
+  .n8-board-center .pot-label { font-size: 11px; }
+  .n8-board-center .pot-num { font-size: 16px; }
+  .hero-dock { margin-top: -22px; gap: 4px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+  .hero-plate-wrap { margin-top: -11px; }
+  .hero-name-line { font-size: 11px; padding: 1.5px 6px 1px; }
+  .hero-stack-line { font-size: 13.5px; padding: 1px 6px 2.5px; }
+  .peek-caption { font-size: 10.5px; padding: 1px 10px; margin-top: 1px; }
+  #hero-timebar-row { height: 7px; margin-top: 2px; }
+  #player-screen .action-bar { height: 46px; }
+  #player-screen .action-grid .btn,
+  #player-screen .n8-pre-btn,
+  #player-screen #status-bar-pill,
+  #player-screen #next-hand-row .btn,
+  #player-screen #busted-rebuy-row .btn {
+    height: 44px;
+    min-height: 44px;
+  }
+  .n8-bet-pill.is-top-seat { margin-top: 4px; }
+}
+
+/* Compact Mobile Browser Chrome (iPhone SE Safari / Android Chrome with address + bottom bar: <= 620px inner height) */
+@media (max-width: 480px) and (max-height: 620px) {
+  #player-screen .hud-bar { padding: 3px 8px 1px; }
+  #player-screen .hud-btn { width: 30px; height: 30px; }
+  #player-screen .hud-pill { padding: 4px 9px; font-size: 11px; }
+  .n8-arena { padding-top: 22px; padding-bottom: 0; }
+  .n8-felt-oval { padding: 9px; }
+
+  /* Shorter opponent pods so 4 vertical rows on 9-max never collide in 560-600px browser height */
+  .n8-seat,
+  .dense-seats .n8-seat {
+    width: 68px;
+    transform: translate(-50%, -30px);
+  }
+  .n8-seat.is-turn,
+  .dense-seats .n8-seat.is-turn {
+    transform: translate(-50%, -30px) scale(1.03);
+  }
+  .n8-seat-top,
+  .dense-seats .n8-seat-top { height: 32px; }
+  .n8-avatar-ring,
+  .dense-seats .n8-avatar-ring { width: 32px; height: 32px; transform: translateX(-11px); }
+  .n8-seat-cards:not(.is-revealed) .pcard.mini,
+  .n8-seat-cards:not(.is-revealed) .pcard-3d-wrap.mini,
+  .dense-seats .n8-seat-cards:not(.is-revealed) .pcard.mini { width: 18px; height: 25px; }
+  .n8-seat-header,
+  .dense-seats .n8-seat-header { font-size: 10px; padding: 1.5px 4px 1px; }
+  .n8-seat-stack,
+  .dense-seats .n8-seat-stack { font-size: 11.5px; padding: 1px 4px 2px; }
+  .n8-action-strip { font-size: 8.5px; padding: 0.5px 3px 1px; }
+
+  .n8-chip-stack { width: 18px; height: 18px; }
+  .n8-bet-val { font-size: 10.5px; padding: 0.5px 5px; }
+  .dealer-puck { width: 18px; height: 18px; font-size: 10px; }
+  .n8-bet-pill.is-top-seat { margin-top: 8px; }
+
+  .community-cards .card-slot,
+  .community-cards .pcard,
+  .community-cards .pcard-3d-wrap { width: 35px; height: 50px; }
+  .community-cards .pcard-rank { font-size: 17px; }
+  .community-cards .pcard-pip-lg { width: 19px; height: 19px; }
+
+  .hero-dock { margin-top: -18px; gap: 3px; }
+  .flip-card, .flip-face .pcard { width: 41px; height: 57px; }
+  .flip-face .pcard .pcard-top-row { width: 16px; }
+  .flip-face .pcard .pcard-rank { font-size: 18px; }
+  .flip-face .pcard .pcard-suit-sm { width: 10px; height: 10px; }
+  .flip-face .pcard .pcard-pip-lg { width: 20px; height: 20px; }
+  .hero-avatar-bg { width: 34px; height: 34px; top: 10px; left: calc(50% - 60px); }
+  .hero-dock:has(#raise-panel:not(.hidden)) .hero-dial-timer {
+    width: 34px;
+    height: 34px;
+    top: 10px;
+    left: calc(50% - 60px);
+  }
+  .hero-dial-timer { width: 32px; height: 32px; }
+  .hero-dial-num { font-size: 12.5px; }
+  .hero-plate-wrap { width: 112px; margin-top: -9px; }
+  .n8-hero-pod { height: 132px; }
+  #hero-timebar-row { height: 6px; margin-top: 1px; }
+  .n8-vraise-body { height: 112px; }
+  #player-screen .action-bar { height: 42px; }
+  #player-screen .action-grid .btn,
+  #player-screen .n8-pre-btn,
+  #player-screen #status-bar-pill,
+  #player-screen #next-hand-row .btn,
+  #player-screen #busted-rebuy-row .btn {
+    height: 40px;
+    min-height: 40px;
+  }
 }

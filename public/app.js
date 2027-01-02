@@ -10,65 +10,144 @@
   // Opponents straddle the OUTER brown wooden rail (x ~ 0% / 100%, top y ~ 1-2%), leaving the green felt wide open for board cards & chips!
   const N8_SEAT_LAYOUTS = {
     1: [
-      { x: 50, y: 2, bx: 50, by: 22, dx: 69, dy: 12 }
+      { x: 50, y: 2, bx: 50, by: 20, dx: 33, dy: 11 }
     ],
     2: [
-      { x: 3, y: 21, bx: 22, by: 26, dx: 24, dy: 16 },
-      { x: 97, y: 21, bx: 78, by: 26, dx: 76, dy: 16 }
+      { x: 3, y: 21, bx: 19, by: 26, dx: 22, dy: 16 },
+      { x: 97, y: 21, bx: 81, by: 26, dx: 78, dy: 16 }
     ],
     3: [
-      { x: 0, y: 72, bx: 21, by: 69, dx: 21, dy: 80 },
-      { x: 50, y: 2, bx: 50, by: 22, dx: 69, dy: 12 },
-      { x: 100, y: 72, bx: 79, by: 69, dx: 79, dy: 80 }
+      { x: 0, y: 72, bx: 18, by: 69, dx: 19, dy: 79 },
+      { x: 50, y: 2, bx: 50, by: 20, dx: 33, dy: 11 },
+      { x: 100, y: 72, bx: 82, by: 69, dx: 81, dy: 79 }
     ],
     4: [
-      { x: 0, y: 73, bx: 21, by: 70, dx: 21, dy: 81 },
-      { x: 5, y: 17, bx: 24, by: 24, dx: 25, dy: 14 },
-      { x: 95, y: 17, bx: 76, by: 24, dx: 75, dy: 14 },
-      { x: 100, y: 73, bx: 79, by: 70, dx: 79, dy: 81 }
+      { x: 0, y: 73, bx: 18, by: 70, dx: 19, dy: 80 },
+      { x: 5, y: 17, bx: 21, by: 24, dx: 23, dy: 14 },
+      { x: 95, y: 17, bx: 79, by: 24, dx: 77, dy: 14 },
+      { x: 100, y: 73, bx: 82, by: 70, dx: 81, dy: 80 }
     ],
     5: [
-      { x: 0, y: 74, bx: 21, by: 70, dx: 22, dy: 82 },
-      { x: 0, y: 22, bx: 20, by: 26, dx: 22, dy: 17 },
-      { x: 50, y: 1, bx: 50, by: 22, dx: 69, dy: 12 },
-      { x: 100, y: 22, bx: 80, by: 26, dx: 78, dy: 17 },
-      { x: 100, y: 74, bx: 79, by: 70, dx: 78, dy: 82 }
+      { x: 0, y: 74, bx: 18, by: 70, dx: 20, dy: 81 },
+      { x: 0, y: 22, bx: 18, by: 26, dx: 20, dy: 17 },
+      { x: 50, y: 1, bx: 50, by: 20, dx: 33, dy: 11 },
+      { x: 100, y: 22, bx: 82, by: 26, dx: 80, dy: 17 },
+      { x: 100, y: 74, bx: 82, by: 70, dx: 80, dy: 81 }
     ],
     6: [
-      { x: 2, y: 75, bx: 22, by: 71, dx: 23, dy: 82 },
-      { x: -1, y: 26, bx: 20, by: 30, dx: 21, dy: 22 },
-      { x: 27, y: 4, bx: 36, by: 21, dx: 44, dy: 12 },
-      { x: 73, y: 4, bx: 64, by: 21, dx: 56, dy: 12 },
-      { x: 101, y: 26, bx: 80, by: 30, dx: 79, dy: 22 },
-      { x: 98, y: 75, bx: 78, by: 71, dx: 77, dy: 82 }
+      { x: 2, y: 75, bx: 19, by: 71, dx: 21, dy: 81 },
+      { x: -1, y: 26, bx: 17.5, by: 30, dx: 19, dy: 21 },
+      { x: 27, y: 4, bx: 28, by: 20, dx: 42, dy: 11 },
+      { x: 73, y: 4, bx: 72, by: 20, dx: 58, dy: 11 },
+      { x: 101, y: 26, bx: 82.5, by: 30, dx: 81, dy: 21 },
+      { x: 98, y: 75, bx: 81, by: 71, dx: 79, dy: 81 }
     ],
     7: [
-      { x: 4, y: 76, bx: 23, by: 72, dx: 24, dy: 83 },
-      { x: -1, y: 32, bx: 21, by: 38, dx: 21, dy: 46 },
-      { x: 22, y: 6, bx: 34, by: 27, dx: 37, dy: 19 },
-      { x: 50, y: 1, bx: 50, by: 22, dx: 66, dy: 11 },
-      { x: 78, y: 6, bx: 66, by: 27, dx: 63, dy: 19 },
-      { x: 101, y: 32, bx: 79, by: 38, dx: 79, dy: 46 },
-      { x: 96, y: 76, bx: 77, by: 72, dx: 76, dy: 83 }
+      { x: 4, y: 76, bx: 20, by: 72, dx: 22, dy: 82 },
+      { x: -1, y: 32, bx: 18, by: 37, dx: 19, dy: 45 },
+      { x: 18, y: 7, bx: 23, by: 23, dx: 33, dy: 18 },
+      { x: 50, y: 1, bx: 50, by: 20, dx: 35, dy: 10 },
+      { x: 82, y: 7, bx: 77, by: 23, dx: 67, dy: 18 },
+      { x: 101, y: 32, bx: 82, by: 37, dx: 81, dy: 45 },
+      { x: 96, y: 76, bx: 80, by: 72, dx: 78, dy: 82 }
     ],
     8: [
-      { x: 14, y: 82, bx: 35, by: 78, dx: 42, dy: 87 },
-      { x: -1, y: 58, bx: 20, by: 67, dx: 20, dy: 74 },
-      { x: -1, y: 24, bx: 21, by: 28, dx: 20, dy: 20 },
-      { x: 27, y: 4, bx: 36, by: 21, dx: 44, dy: 12 },
-      { x: 73, y: 4, bx: 64, by: 21, dx: 56, dy: 12 },
-      { x: 101, y: 24, bx: 79, by: 28, dx: 80, dy: 20 },
-      { x: 101, y: 58, bx: 80, by: 67, dx: 80, dy: 74 },
-      { x: 86, y: 82, bx: 65, by: 78, dx: 58, dy: 87 }
+      { x: 15, y: 83, bx: 33, by: 79, dx: 39, dy: 86 },
+      { x: -1, y: 60, bx: 18, by: 65.5, dx: 18, dy: 72 },
+      { x: -1, y: 26, bx: 17.5, by: 30, dx: 18, dy: 20 },
+      { x: 27, y: 4, bx: 28, by: 20, dx: 42, dy: 11 },
+      { x: 73, y: 4, bx: 72, by: 20, dx: 58, dy: 11 },
+      { x: 101, y: 26, bx: 82.5, by: 30, dx: 82, dy: 20 },
+      { x: 101, y: 60, bx: 82, by: 65.5, dx: 82, dy: 72 },
+      { x: 85, y: 83, bx: 67, by: 79, dx: 61, dy: 86 }
     ]
   };
 
-  function applyDeckStyle(style) {
-    const mode = style === '2color' ? '2color' : '4color';
-    document.body.setAttribute('data-deck', mode);
-    localStorage.setItem('party_poker_deck', mode);
-    if ($('btn-deck-4color')) $('btn-deck-4color').classList.toggle('active', mode === '4color');
-    if ($('btn-deck-2color')) $('btn-deck-2color').classList.toggle('active', mode === '2color');
+  // Authentic Natural8 / GGPoker Desktop Client true-ellipse seat coordinates (1..8 opponents)
+  const N8_DESKTOP_SEAT_LAYOUTS = {
+    1: [
+      { x: 50, y: 2, bx: 50, by: 22, dx: 41, dy: 14 }
+    ],
+    2: [
+      { x: 16, y: 18, bx: 24, by: 30, dx: 27, dy: 21 },
+      { x: 84, y: 18, bx: 76, by: 30, dx: 73, dy: 21 }
+    ],
+    3: [
+      { x: 1, y: 50, bx: 12, by: 52, dx: 12, dy: 63 },
+      { x: 50, y: 2, bx: 50, by: 22, dx: 41, dy: 14 },
+      { x: 99, y: 50, bx: 88, by: 52, dx: 88, dy: 63 }
+    ],
+    4: [
+      { x: 11, y: 78, bx: 19, by: 70, dx: 24, dy: 79 },
+      { x: 14, y: 20, bx: 21, by: 31, dx: 25, dy: 22 },
+      { x: 86, y: 20, bx: 79, by: 31, dx: 75, dy: 22 },
+      { x: 89, y: 78, bx: 81, by: 70, dx: 76, dy: 79 }
+    ],
+    5: [
+      { x: 9, y: 76, bx: 17.5, by: 69, dx: 22, dy: 78 },
+      { x: 9, y: 22, bx: 17.5, by: 33, dx: 21, dy: 24 },
+      { x: 50, y: 1, bx: 50, by: 22, dx: 41, dy: 13 },
+      { x: 91, y: 22, bx: 82.5, by: 33, dx: 79, dy: 24 },
+      { x: 91, y: 76, bx: 82.5, by: 69, dx: 78, dy: 78 }
+    ],
+    6: [
+      { x: 14, y: 81, bx: 22, by: 73, dx: 26, dy: 82 },
+      { x: 1, y: 46, bx: 11, by: 49, dx: 11, dy: 60 },
+      { x: 29, y: 6, bx: 32.5, by: 24, dx: 40, dy: 15 },
+      { x: 71, y: 6, bx: 67.5, by: 24, dx: 60, dy: 15 },
+      { x: 99, y: 46, bx: 89, by: 49, dx: 89, dy: 60 },
+      { x: 86, y: 81, bx: 78, by: 73, dx: 74, dy: 82 }
+    ],
+    7: [
+      { x: 14, y: 82, bx: 22, by: 73, dx: 26, dy: 82 },
+      { x: 1, y: 48, bx: 11, by: 51, dx: 11, dy: 62 },
+      { x: 21, y: 10, bx: 25, by: 26, dx: 31, dy: 18 },
+      { x: 50, y: 1, bx: 50, by: 22, dx: 41, dy: 13 },
+      { x: 79, y: 10, bx: 75, by: 26, dx: 69, dy: 18 },
+      { x: 99, y: 48, bx: 89, by: 51, dx: 89, dy: 62 },
+      { x: 86, y: 82, bx: 78, by: 73, dx: 74, dy: 82 }
+    ],
+    8: [
+      { x: 17, y: 85, bx: 24, by: 74, dx: 29, dy: 83 },
+      { x: 1, y: 55, bx: 11.5, by: 56, dx: 11.5, dy: 67 },
+      { x: 11, y: 19, bx: 19.5, by: 31, dx: 22, dy: 22 },
+      { x: 35, y: 3, bx: 36, by: 22, dx: 43, dy: 14 },
+      { x: 65, y: 3, bx: 64, by: 22, dx: 57, dy: 14 },
+      { x: 89, y: 19, bx: 80.5, by: 31, dx: 78, dy: 22 },
+      { x: 99, y: 55, bx: 88.5, by: 56, dx: 88.5, dy: 67 },
+      { x: 83, y: 85, bx: 76, by: 74, dx: 71, dy: 83 }
+    ]
+  };
+
+  function isDesktopLayout() {
+    return window.innerWidth >= 769;
+  }
+
+  function applyCardFront(front) {
+    const valid = ['classic4', 'full4', 'classic2', 'jumbo4', 'dark4'].includes(front) ? front : 'classic4';
+    const deckColors = valid === 'classic2' ? '2color' : '4color';
+    document.body.setAttribute('data-deck', deckColors);
+    document.body.setAttribute('data-card-front', valid);
+    localStorage.setItem('party_poker_card_front', valid);
+    localStorage.setItem('party_poker_deck', deckColors);
+    const pills = $('card-front-pills');
+    if (pills) {
+      pills.querySelectorAll('.card-style-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.front === valid);
+      });
+    }
+  }
+
+  function applyCardBack(back) {
+    const valid = ['blue', 'crimson', 'gold', 'emerald', 'royal'].includes(back) ? back : 'blue';
+    document.body.setAttribute('data-card-back', valid);
+    localStorage.setItem('party_poker_card_back', valid);
+    const pills = $('card-back-pills');
+    if (pills) {
+      pills.querySelectorAll('.card-style-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.back === valid);
+      });
+    }
   }
 
   function applyTableTheme(theme) {
@@ -240,12 +319,12 @@
     return { text: p.lastAction, cls: '' };
   }
 
-  function renderBetChipHtml(amount, isAllIn, posStyle = '', state = tableState, isPop = false) {
+  function renderBetChipHtml(amount, isAllIn, posStyle = '', state = tableState, isPop = false, extraCls = '') {
     if (!amount || amount <= 0) return '';
     const bb = (state && state.config && state.config.bigBlind) || 20;
     const chipId = isAllIn ? '#chip-red' : (amount >= bb * 2.5 ? '#chip-stack' : '#chip-gold');
     return `
-      <div class="n8-bet-pill${isAllIn ? ' is-allin' : ''}${isPop ? ' bet-pop' : ''}"${posStyle ? ` style="${posStyle}"` : ''}>
+      <div class="n8-bet-pill${isAllIn ? ' is-allin' : ''}${isPop ? ' bet-pop' : ''}${extraCls ? ` ${extraCls}` : ''}"${posStyle ? ` style="${posStyle}"` : ''}>
         <span class="n8-chip-stack"><svg style="width:28px;height:28px;"><use href="${chipId}"/></svg></span>
         <span class="n8-bet-val">${fmt(amount)}</span>
       </div>
@@ -459,42 +538,93 @@
       });
     });
 
-    // Check URL ?room=XXXX
+    // Check URL ?room=XXXX or ?demo=9 (supports 2..9 players)
     const params = new URLSearchParams(window.location.search);
     const urlRoom = (params.get('room') || '').trim().toUpperCase();
-    if (urlRoom) {
+    const rawDemo = params.get('demo');
+    const urlDemoMode = params.get('mode') === 'table' ? 'table' : 'player';
+    let autoDemoSeats = 0;
+    if (rawDemo !== null) {
+      const parsed = Number(rawDemo);
+      autoDemoSeats = Number.isFinite(parsed) && parsed >= 2 ? Math.min(9, Math.round(parsed)) : 9;
+    }
+
+    if (urlRoom && !autoDemoSeats) {
       $('input-room-code').value = urlRoom;
       setLobbyTab('join');
     }
 
-    // Reconnect banner if previous room is still alive
-    try {
-      const savedSession = JSON.parse(localStorage.getItem('party_poker_session') || 'null');
-      if (savedSession && savedSession.roomCode && (!urlRoom || urlRoom === savedSession.roomCode)) {
-        fetch(`/api/rooms/${encodeURIComponent(savedSession.roomCode)}`)
-          .then((r) => (r.ok ? r.json() : null))
-          .then((roomInfo) => {
-            if (roomInfo && roomInfo.exists) {
-              $('reconnect-info').textContent = `ห้อง ${savedSession.roomCode} • ${savedSession.mode === 'table' ? 'จอกลางโต๊ะ' : savedSession.name}`;
-              $('reconnect-banner').classList.remove('hidden');
-            } else {
-              localStorage.removeItem('party_poker_session');
-            }
-          })
-          .catch(() => {});
+    // Reconnect banner if previous room is still alive (skip when launching a demo link)
+    if (!autoDemoSeats) {
+      try {
+        const savedSession = JSON.parse(localStorage.getItem('party_poker_session') || 'null');
+        if (savedSession && savedSession.roomCode && (!urlRoom || urlRoom === savedSession.roomCode)) {
+          fetch(`/api/rooms/${encodeURIComponent(savedSession.roomCode)}`)
+            .then((r) => (r.ok ? r.json() : null))
+            .then((roomInfo) => {
+              if (roomInfo && roomInfo.exists) {
+                $('reconnect-info').textContent = `ห้อง ${savedSession.roomCode} • ${savedSession.mode === 'table' ? 'จอกลางโต๊ะ' : savedSession.name}`;
+                $('reconnect-banner').classList.remove('hidden');
+              } else {
+                localStorage.removeItem('party_poker_session');
+              }
+            })
+            .catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    if (autoDemoSeats) {
+      const launchAutoDemo = () => {
+        if (!currentRoomCode) startBotDemo(autoDemoSeats, urlDemoMode);
+      };
+      if (socket.connected) {
+        launchAutoDemo();
+      } else {
+        socket.once('connect', launchAutoDemo);
       }
-    } catch (_) {}
+    }
 
     updateLobbyButtons();
     updateSfxButtons();
-    applyDeckStyle(localStorage.getItem('party_poker_deck') || '4color');
+    const savedFront = localStorage.getItem('party_poker_card_front')
+      || (localStorage.getItem('party_poker_deck') === '2color' ? 'classic2' : 'classic4');
+    applyCardFront(savedFront);
+    applyCardBack(localStorage.getItem('party_poker_card_back') || 'blue');
     applyTableTheme(localStorage.getItem('party_poker_theme') || 'green');
 
     $('theme-pills').querySelectorAll('.opt-pill').forEach((pill) => {
       pill.addEventListener('click', () => applyTableTheme(pill.dataset.theme));
     });
-    $('btn-deck-4color').addEventListener('click', () => applyDeckStyle('4color'));
-    $('btn-deck-2color').addEventListener('click', () => applyDeckStyle('2color'));
+    if ($('card-front-pills')) {
+      $('card-front-pills').querySelectorAll('.card-style-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (window.pokerSfx) window.pokerSfx.playUiClick();
+          applyCardFront(btn.dataset.front);
+        });
+      });
+    }
+    if ($('card-back-pills')) {
+      $('card-back-pills').querySelectorAll('.card-style-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (window.pokerSfx) window.pokerSfx.playUiClick();
+          applyCardBack(btn.dataset.back);
+        });
+      });
+    }
+    if ($('input-sfx-vol')) {
+      const pct = Math.round(((window.pokerSfx && window.pokerSfx.volume) ?? 0.42) * 100);
+      $('input-sfx-vol').value = pct;
+      if ($('sfx-vol-label')) $('sfx-vol-label').textContent = `${pct}%`;
+      $('input-sfx-vol').addEventListener('input', (e) => {
+        const v = Number(e.target.value) || 0;
+        if ($('sfx-vol-label')) $('sfx-vol-label').textContent = `${v}%`;
+        if (window.pokerSfx) window.pokerSfx.setVolume(v / 100);
+      });
+      $('input-sfx-vol').addEventListener('change', () => {
+        if (window.pokerSfx) window.pokerSfx.playChip(2);
+      });
+    }
 
     $('btn-center-invite').addEventListener('click', openQrModal);
   }
@@ -590,11 +720,14 @@
 
   $('btn-enter-room').addEventListener('click', submitLobby);
 
-  $('btn-demo-bots').addEventListener('click', () => {
+  function startBotDemo(totalSeats = 6, modeOverride = null) {
     unlockAudioOnce();
-    const name = $('input-name').value.trim() || 'คุณ';
+    const seats = Math.max(2, Math.min(9, Math.round(Number(totalSeats) || 6)));
+    const mode = modeOverride === 'table' || modeOverride === 'player' ? modeOverride : lobbyMode;
+    const name = $('input-name').value.trim() || localStorage.getItem('party_poker_name') || 'คุณ';
     localStorage.setItem('party_poker_name', name);
     const config = getLobbyConfig();
+    const botCount = mode === 'table' ? Math.min(8, seats) : Math.max(1, Math.min(8, seats - 1));
     socket.emit(
       'create_room',
       {
@@ -602,8 +735,8 @@
         name,
         avatar: selectedAvatar,
         config,
-        mode: lobbyMode,
-        botCount: lobbyMode === 'table' ? 6 : 5,
+        mode,
+        botCount,
         autoStart: true
       },
       (res) => {
@@ -612,10 +745,12 @@
           return;
         }
         onEnteredRoom(res.roomCode, res.mode, name, res.state);
-        showToast('เริ่มโต๊ะทดลอง 6 คนกับบอทแล้ว!');
+        showToast(`เริ่มโต๊ะทดลอง ${seats} คนกับบอทแล้ว!`);
       }
     );
-  });
+  }
+
+  $('btn-demo-bots').addEventListener('click', () => startBotDemo(6));
 
   function onEnteredRoom(roomCode, mode, name, initialState = null) {
     currentRoomCode = roomCode;
@@ -671,6 +806,8 @@
     }
     try {
       const u = new URL(window.location.href);
+      u.searchParams.delete('demo');
+      u.searchParams.delete('mode');
       u.searchParams.set('room', roomCode);
       window.history.replaceState({}, '', u.toString());
     } catch (_) {}
@@ -806,7 +943,7 @@
 
     if (ev.type === 'deal' || ev.type === 'deal_and_turn') {
       const inHandCount = Math.max(2, (state.players || []).filter((p) => p.inHand).length || 2);
-      const stepMs = inHandCount <= 3 ? 110 : (inHandCount <= 6 ? 88 : 68);
+      const stepMs = inHandCount <= 3 ? 92 : (inHandCount <= 6 ? 74 : 58);
       sfx.playDealRiffle(inHandCount, stepMs);
     } else if (ev.type === 'deal_board') {
       const boardLen = (state.communityCards || []).length;
@@ -827,7 +964,10 @@
     } else if (ev.type === 'reveal') {
       sfx.playBoardFlip(1);
     } else if (ev.type === 'chips') {
-      const isRaise = (state.players || []).some((p) => p.lastAction === 'bet' || p.lastAction === 'raise');
+      const actor = ev.playerId ? (state.players || []).find((p) => p.id === ev.playerId) : null;
+      const isRaise = actor
+        ? /^(BET|RAISE)/i.test(actor.lastAction || '')
+        : (state.players || []).some((p) => /^(BET|RAISE)/i.test(p.lastAction || ''));
       sfx.playChip(isRaise ? 4 : 2);
     } else if (ev.type === 'allin') {
       sfx.playAllIn();
@@ -961,8 +1101,8 @@
     if (active.length === 0) return;
 
     const n = active.length;
-    const stepMs = n <= 3 ? 110 : (n <= 6 ? 88 : 68);
-    const flightMs = n <= 3 ? 310 : (n <= 6 ? 290 : 270);
+    const stepMs = n <= 3 ? 92 : (n <= 6 ? 74 : 58);
+    const flightMs = n <= 3 ? 260 : (n <= 6 ? 245 : 225);
     const dealFinishMs = Math.max(0, n * 2 - 1) * stepMs + flightMs;
 
     const rect = fx ? fx.getBoundingClientRect() : null;
@@ -1172,7 +1312,8 @@
       if (seatEl) {
         const r = seatEl.getBoundingClientRect();
         cx = r.left + r.width / 2;
-        cy = Math.max(46, r.top - 10);
+        const isHeroSeat = Boolean(winnerId && currentMode === 'player' && winnerId === myPlayerId);
+        cy = Math.max(46, r.top - (isHeroSeat ? 42 : 18));
       } else if (fx) {
         const r = fx.getBoundingClientRect();
         cx = r.left + (seatPct.x / 100) * r.width;
@@ -1217,7 +1358,8 @@
       });
     } else {
       const opponents = getClockwiseOpponents(state.players, myPlayerId);
-      const coords = N8_SEAT_LAYOUTS[Math.min(8, opponents.length)] || N8_SEAT_LAYOUTS[8];
+      const layoutMap = isDesktopLayout() ? N8_DESKTOP_SEAT_LAYOUTS : N8_SEAT_LAYOUTS;
+      const coords = layoutMap[Math.min(8, opponents.length)] || layoutMap[8];
       opponents.forEach((p, idx) => {
         const pos = coords[idx] || { x: 50, y: 7, bx: 50, by: 23 };
         map.set(p.id, {
@@ -1226,8 +1368,8 @@
         });
       });
       map.set(myPlayerId, {
-        seat: { x: 50, y: 95 },
-        bet: { x: 50, y: 84 }
+        seat: { x: 50, y: isDesktopLayout() ? 94 : 95 },
+        bet: { x: 50, y: isDesktopLayout() ? 83 : 84 }
       });
     }
     return map;
@@ -1359,7 +1501,7 @@
     ) {
       animState.lastWinHand = state.handNumber;
       const isCardShowdown = state.lastHandResult.type === 'showdown' && newlyRevealedOpponents > 0;
-      const baseDelay = isCardShowdown ? 820 * newlyRevealedOpponents + 520 : 220;
+      const baseDelay = isCardShowdown ? 680 * newlyRevealedOpponents + 420 : 190;
       if (isCardShowdown) {
         if (animState.showdownHoldTimer) clearTimeout(animState.showdownHoldTimer);
         animState.showdownRevealingHand = state.handNumber;
@@ -1454,6 +1596,7 @@
     const classes = [
       'pcard',
       `suit-${s}`,
+      rank === '10' ? 'is-ten' : '',
       opts.mini ? 'mini' : '',
       opts.highlight ? 'highlight' : '',
       opts.dim ? 'card-dim' : '',
@@ -1470,6 +1613,7 @@
         </div>
         <div class="pcard-center-wrap">
           <svg class="pcard-pip-lg"><use href="#suit-${s}"/></svg>
+          <span class="pcard-rank-lg" aria-hidden="true">${rank}</span>
         </div>
       </div>
     `;
@@ -1516,8 +1660,8 @@
           const isFlop = prevCount === 0 && cards.length === 3;
           const isRiverRunout = isRunout && cards.length === 5;
           if (isFlop) {
-            // Relaxed real-dealer Flop Spread: smooth left -> right glide
-            const durMs = isRunout ? 920 : 720;
+            // Snappy real-dealer Flop Spread: smooth left -> right glide (matches N8 video)
+            const durMs = isRunout ? 740 : 500;
             html += renderFlipCardHtml(c, {
               highlight: isWin,
               dim: isDim,
@@ -1526,9 +1670,9 @@
               wrapClass: `flop-spread flop-slot-${i}${isRunout ? ' is-runout-card' : ''}`
             });
           } else {
-            // Turn (card 4) & River (card 5): relaxed, natural 3D flip
-            const delayMs = isRunout ? 80 : 30;
-            const durMs = isRiverRunout ? 1150 : (isRunout ? 880 : 620);
+            // Turn (card 4) & River (card 5): snappy, natural 3D flip
+            const delayMs = isRunout ? 55 : 20;
+            const durMs = isRiverRunout ? 920 : (isRunout ? 700 : 440);
             html += renderFlipCardHtml(c, {
               highlight: isWin,
               dim: isDim,
@@ -1854,11 +1998,13 @@
     layer.classList.toggle('dense-seats', opponents.length >= 6);
 
     let dealerHtml = '';
+    const desktopMode = isDesktopLayout();
+    const layoutMap = desktopMode ? N8_DESKTOP_SEAT_LAYOUTS : N8_SEAT_LAYOUTS;
     if (opponents.length === 0) {
       layer.innerHTML = '';
       betsLayer.innerHTML = '';
     } else {
-      const coords = N8_SEAT_LAYOUTS[Math.min(8, opponents.length)] || N8_SEAT_LAYOUTS[8];
+      const coords = layoutMap[Math.min(8, opponents.length)] || layoutMap[8];
       // Official Poker / Natural8 Showdown Reveal Order:
       // 1) Last River Aggressor (or first clockwise left of Dealer) shows first
       // 2) Continue clockwise one person at a time
@@ -1894,13 +2040,16 @@
           }
           if (!p.currentBet || p.currentBet <= 0) return '';
           const isPop = p.currentBet > (animState.playerBets.get(p.id) || 0);
-          return renderBetChipHtml(p.currentBet, p.allIn, `left:${pos.bx.toFixed(1)}%;top:${pos.by.toFixed(1)}%;`, state, isPop);
+          const seatPosCls = pos.y <= 10 ? 'is-top-seat' : '';
+          return renderBetChipHtml(p.currentBet, p.allIn, `left:${pos.bx.toFixed(1)}%;top:${pos.by.toFixed(1)}%;`, state, isPop, seatPosCls);
         })
         .join('');
     }
     if (me && me.isDealer) {
-      // Hero Dealer D puck rests cleanly on the lower-left green felt!
-      dealerHtml = `<span class="dealer-puck" style="left:28%;top:86%;">D</span>`;
+      // Hero Dealer D puck rests cleanly on the lower-left green felt (clear of Hero's 80x112 cards & 9-max seat 0)!
+      dealerHtml = desktopMode
+        ? `<span class="dealer-puck" style="left:39%;top:84%;">D</span>`
+        : `<span class="dealer-puck" style="left:35%;top:87%;">D</span>`;
     }
     dealerLayer.innerHTML = dealerHtml;
 
@@ -2166,10 +2315,10 @@
         : '';
 
       if (revealIdx >= 0) {
-        const baseDelay = revealIdx * 820;
+        const baseDelay = revealIdx * 680;
         cardsHtml = `<div class="n8-seat-cards is-revealed">
-          ${renderFlipCardHtml(c0, { mini: true, highlight: c0Win, dim: c0Dim, premiumTier: seatPremTier, delayMs: baseDelay, durMs: 600, wrapClass: 'reveal-flip' })}
-          ${renderFlipCardHtml(c1, { mini: true, highlight: c1Win, dim: c1Dim, premiumTier: seatPremTier, delayMs: baseDelay + 120, durMs: 600, wrapClass: 'reveal-flip' })}
+          ${renderFlipCardHtml(c0, { mini: true, highlight: c0Win, dim: c0Dim, premiumTier: seatPremTier, delayMs: baseDelay, durMs: 500, wrapClass: 'reveal-flip' })}
+          ${renderFlipCardHtml(c1, { mini: true, highlight: c1Win, dim: c1Dim, premiumTier: seatPremTier, delayMs: baseDelay + 100, durMs: 500, wrapClass: 'reveal-flip' })}
           ${seatPremFxHtml}
         </div>`;
       } else {
@@ -2297,6 +2446,7 @@
 
       if (valid.canRaise) {
         btnRaise.disabled = false;
+        if (isDesktopLayout()) raisePanelOpen = true;
         setupRaiseSlider(valid, state);
       } else {
         btnRaise.disabled = true;
@@ -2426,11 +2576,23 @@
     $('raise-slider').value = v;
     $('raise-amount-display').textContent = fmt(v);
 
-    // Update vertical N8 slider fill & thumb position
+    // Update N8 slider fill & thumb (horizontal on Desktop PC, vertical on Mobile!)
     const span = Math.max(1, valid.maxBet - valid.minRaiseTo);
     const pct = valid.maxBet === valid.minRaiseTo ? 100 : ((v - valid.minRaiseTo) / span) * 100;
-    $('vslider-fill').style.height = `${pct.toFixed(1)}%`;
-    $('vslider-thumb').style.bottom = `${pct.toFixed(1)}%`;
+    const fillEl = $('vslider-fill');
+    const thumbEl = $('vslider-thumb');
+    const desktop = isDesktopLayout();
+    if (desktop) {
+      fillEl.style.width = `${pct.toFixed(1)}%`;
+      fillEl.style.height = '100%';
+      thumbEl.style.left = `${pct.toFixed(1)}%`;
+      thumbEl.style.bottom = '';
+    } else {
+      fillEl.style.width = '';
+      fillEl.style.height = `${pct.toFixed(1)}%`;
+      thumbEl.style.left = '';
+      thumbEl.style.bottom = `${pct.toFixed(1)}%`;
+    }
 
     // Highlight at most one exact matching preset pill (never light up 2 at once!)
     const matchOrder = v >= valid.maxBet ? ['allin'] : ['p1', 'p4', 'p2', 'p3'];
@@ -2439,10 +2601,13 @@
       b.classList.toggle('active', b.dataset.preset === matchedKey);
     });
 
-    // Update bottom-right Raise button directly (N8 1-thumb flow!)
+    // Update bottom-right Raise button directly (Desktop 1-click vs Mobile 1-thumb confirm!)
     const btnRaise = $('btn-act-raise');
-    btnRaise.classList.toggle('is-confirm', raisePanelOpen);
-    if (raisePanelOpen) {
+    btnRaise.classList.toggle('is-confirm', !desktop && raisePanelOpen);
+    if (desktop) {
+      const lbl = v >= valid.maxBet ? 'เทหน้าตัก' : (valid.currentStreetBet === 0 ? 'ลงชิป' : 'เกทับ');
+      btnRaise.innerHTML = `<span class="act-btn-label">${lbl}</span><span class="act-btn-amt">${fmt(v)}</span>`;
+    } else if (raisePanelOpen) {
       const lbl = v >= valid.maxBet ? 'ยืนยันเทหน้าตัก' : (valid.currentStreetBet === 0 ? 'ยืนยันลงชิป' : 'ยืนยันเกทับ');
       btnRaise.innerHTML = `<span class="act-btn-label">${lbl}</span><span class="act-btn-amt">${fmt(v)}</span>`;
     } else {
@@ -2451,13 +2616,16 @@
     }
   }
 
-  // Vertical N8 Touch-Drag Slider Interaction
+  // Dual-Axis N8 Touch/Mouse Drag Slider Interaction (Horizontal on PC, Vertical on Mobile)
   let draggingVSlider = false;
-  function updateVSliderFromPointer(clientY) {
+  function updateVSliderFromPointer(e) {
     if (!tableState || !tableState.validActions) return;
     const track = $('vslider-track');
     const rect = track.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(1, (rect.bottom - clientY) / rect.height));
+    const isHoriz = rect.width > rect.height;
+    const ratio = isHoriz
+      ? Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)))
+      : Math.max(0, Math.min(1, (rect.bottom - e.clientY) / Math.max(1, rect.height)));
     const raw = raiseSliderMin + ratio * (raiseSliderMax - raiseSliderMin);
     const snapped = ratio > 0.97 ? raiseSliderMax : Math.round(raw / raiseSliderStep) * raiseSliderStep;
     const prev = Number($('raise-slider').value);
@@ -2471,15 +2639,45 @@
     e.preventDefault();
     draggingVSlider = true;
     $('vslider-track').setPointerCapture(e.pointerId);
-    updateVSliderFromPointer(e.clientY);
+    updateVSliderFromPointer(e);
   });
   $('vslider-track').addEventListener('pointermove', (e) => {
     if (!draggingVSlider) return;
     e.preventDefault();
-    updateVSliderFromPointer(e.clientY);
+    updateVSliderFromPointer(e);
   });
   $('vslider-track').addEventListener('pointerup', () => { draggingVSlider = false; });
   $('vslider-track').addEventListener('pointercancel', () => { draggingVSlider = false; });
+
+  // Natural8 PC mouse-wheel bet sizing on raise panel
+  $('raise-panel').addEventListener('wheel', (e) => {
+    if (!isDesktopLayout() || !tableState || !tableState.validActions || !tableState.validActions.canRaise) return;
+    e.preventDefault();
+    const step = Math.max(1, (tableState.config && tableState.config.bigBlind) || 20);
+    const dir = e.deltaY < 0 ? 1 : -1;
+    const prev = Number($('raise-slider').value);
+    updateRaiseDisplay(prev + dir * step, tableState.validActions);
+    if (Number($('raise-slider').value) !== prev && window.pokerSfx) {
+      window.pokerSfx.playSliderTick();
+    }
+  }, { passive: false });
+
+  // Seamless layout switch if user resizes browser across desktop/mobile breakpoint
+  let lastDesktopMode = isDesktopLayout();
+  let resizeLayoutTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeLayoutTimer);
+    resizeLayoutTimer = setTimeout(() => {
+      const nowDesktop = isDesktopLayout();
+      if (nowDesktop !== lastDesktopMode) {
+        lastDesktopMode = nowDesktop;
+        if (tableState && currentMode === 'player') {
+          if (!nowDesktop) raisePanelOpen = false;
+          renderPlayerView(tableState);
+        }
+      }
+    }, 100);
+  });
 
   $('btn-pre-checkfold').addEventListener('click', () => {
     if (window.pokerSfx) window.pokerSfx.playUiClick();
@@ -2521,9 +2719,9 @@
     sendPlayerAction(tableState.validActions.canCheck ? 'check' : 'call');
   });
 
-  // Tap anywhere outside vertical raise popover to dismiss it effortlessly!
+  // Tap anywhere outside vertical raise popover to dismiss it effortlessly (mobile popover only!)
   document.addEventListener('pointerdown', (e) => {
-    if (!raisePanelOpen) return;
+    if (!raisePanelOpen || isDesktopLayout()) return;
     if (e.target.closest('#raise-panel') || e.target.closest('#btn-act-raise')) return;
     raisePanelOpen = false;
     $('raise-panel').classList.add('hidden');
@@ -2553,11 +2751,11 @@
       document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach((m) => m.classList.add('hidden'));
     }
   });
-  // N8 1-Thumb Raise Flow: 1st tap opens vertical raise column, 2nd tap confirms chosen amount!
+  // N8 Raise Flow: Desktop = direct 1-click submit from always-open horizontal bet bar; Mobile = 1st tap opens vertical popover, 2nd tap confirms!
   $('btn-act-raise').addEventListener('click', () => {
     if (!tableState || !tableState.validActions || !tableState.validActions.canRaise) return;
     const v = tableState.validActions;
-    if (!raisePanelOpen) {
+    if (!isDesktopLayout() && !raisePanelOpen) {
       raisePanelOpen = true;
       setupRaiseSlider(v, tableState);
       $('raise-panel').classList.remove('hidden');
@@ -2736,10 +2934,10 @@
           const c1Win = hasWinCards && bestCards.has(c1.code);
           const newlyRevealed = tableOrderMap.has(p.id);
           if (newlyRevealed) {
-            const baseDelay = tableOrderMap.get(p.id) * 820;
+            const baseDelay = tableOrderMap.get(p.id) * 680;
             cardsHtml = `<div class="seat-mini-cards is-revealed" style="margin-top:4px;">
-              ${renderFlipCardHtml(c0, { mini: true, highlight: c0Win, dim: hasWinCards && !c0Win, delayMs: baseDelay, durMs: 600, wrapClass: 'reveal-flip' })}
-              ${renderFlipCardHtml(c1, { mini: true, highlight: c1Win, dim: hasWinCards && !c1Win, delayMs: baseDelay + 120, durMs: 600, wrapClass: 'reveal-flip' })}
+              ${renderFlipCardHtml(c0, { mini: true, highlight: c0Win, dim: hasWinCards && !c0Win, delayMs: baseDelay, durMs: 500, wrapClass: 'reveal-flip' })}
+              ${renderFlipCardHtml(c1, { mini: true, highlight: c1Win, dim: hasWinCards && !c1Win, delayMs: baseDelay + 100, durMs: 500, wrapClass: 'reveal-flip' })}
             </div>`;
           } else {
             cardsHtml = `<div class="seat-mini-cards is-revealed" style="margin-top:4px;">

@@ -9,7 +9,7 @@
   <title>Party Poker — Texas Hold'em</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body data-deck="4color" data-theme="green">
@@ -756,11 +756,63 @@
       </div>
 
       <div class="field-group">
-        <span class="field-label">สีหน้าไพ่</span>
-        <div class="segmented seg-compact">
-          <button id="btn-deck-4color" class="seg-btn active" type="button">ไพ่ 4 สี</button>
-          <button id="btn-deck-2color" class="seg-btn" type="button">ไพ่ 2 สี</button>
+        <span class="field-label">แบบหน้าไพ่ (Card Front)</span>
+        <div id="card-front-pills" class="card-style-grid grid-5">
+          <button class="card-style-btn active" data-front="classic4" type="button">
+            <span class="cs-front-swatch cs-f-classic4"><b>A</b><i>♦</i></span>
+            <span>4 สี N8</span>
+          </button>
+          <button class="card-style-btn" data-front="full4" type="button">
+            <span class="cs-front-swatch cs-f-full4"><span class="cs-f-corner"><b>A</b><i>♦</i></span><span class="cs-f-big">A</span></span>
+            <span>สีเต็ม N8</span>
+          </button>
+          <button class="card-style-btn" data-front="jumbo4" type="button">
+            <span class="cs-front-swatch cs-f-jumbo4"><b>A</b><i>♣</i></span>
+            <span>จัมโบ้</span>
+          </button>
+          <button class="card-style-btn" data-front="classic2" type="button">
+            <span class="cs-front-swatch cs-f-classic2"><b>A</b><i>♦</i></span>
+            <span>2 สี</span>
+          </button>
+          <button class="card-style-btn" data-front="dark4" type="button">
+            <span class="cs-front-swatch cs-f-dark4"><b>A</b><i>♥</i></span>
+            <span>มืด VIP</span>
+          </button>
         </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">ลายหลังไพ่ (Card Back)</span>
+        <div id="card-back-pills" class="card-style-grid grid-5">
+          <button class="card-style-btn active" data-back="blue" type="button">
+            <span class="cs-back-swatch cs-b-blue"></span>
+            <span>น้ำเงิน</span>
+          </button>
+          <button class="card-style-btn" data-back="crimson" type="button">
+            <span class="cs-back-swatch cs-b-crimson"></span>
+            <span>แดง N8</span>
+          </button>
+          <button class="card-style-btn" data-back="gold" type="button">
+            <span class="cs-back-swatch cs-b-gold"></span>
+            <span>ดำ-ทอง</span>
+          </button>
+          <button class="card-style-btn" data-back="emerald" type="button">
+            <span class="cs-back-swatch cs-b-emerald"></span>
+            <span>เขียว</span>
+          </button>
+          <button class="card-style-btn" data-back="royal" type="button">
+            <span class="cs-back-swatch cs-b-royal"></span>
+            <span>กรมท่า</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-header-row">
+          <span class="field-label">ระดับเสียงเอฟเฟกต์</span>
+          <span id="sfx-vol-label" class="bb-depth-badge">34%</span>
+        </div>
+        <input id="input-sfx-vol" class="sfx-vol-range" type="range" min="0" max="100" step="2" value="34" />
       </div>
 
       <div id="host-controls-box" class="hidden">

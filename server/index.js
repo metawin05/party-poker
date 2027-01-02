@@ -182,7 +182,7 @@ function scheduleBotTurnIfNeeded(roomCode) {
   const activePlayer = table.getPlayerBySeat(table.currentTurnSeat);
   if (!activePlayer || !room.botIds || !room.botIds.has(activePlayer.id)) return;
 
-  const delay = 1150 + Math.floor(Math.random() * 700);
+  const delay = 950 + Math.floor(Math.random() * 580);
   room.botTimer = setTimeout(() => {
     const cur = rooms.get(roomCode);
     if (!cur) return;
@@ -256,11 +256,11 @@ function scheduleRunoutIfNeeded(roomCode) {
 
   // Relaxed, natural casino / Natural8 All-In runout pacing:
   const getStepDelayMs = (phase) => {
-    if (phase === 'preflop') return 2100;
-    if (phase === 'flop') return 2400;
-    if (phase === 'turn') return 2100;
-    if (phase === 'river') return 1800;
-    return 1800;
+    if (phase === 'preflop') return 1750;
+    if (phase === 'flop') return 2000;
+    if (phase === 'turn') return 1750;
+    if (phase === 'river') return 1500;
+    return 1500;
   };
 
   const step = () => {
@@ -375,10 +375,10 @@ function clearDealIntroTimer(room) {
 
 function getDealIntroDurationMs(table) {
   const activeCount = Math.max(2, (table.players || []).filter((p) => p.inHand).length);
-  const stepMs = activeCount <= 3 ? 110 : (activeCount <= 6 ? 88 : 68);
-  const flightMs = activeCount <= 3 ? 310 : (activeCount <= 6 ? 290 : 270);
+  const stepMs = activeCount <= 3 ? 92 : (activeCount <= 6 ? 74 : 58);
+  const flightMs = activeCount <= 3 ? 260 : (activeCount <= 6 ? 245 : 225);
   const dealFinishMs = Math.max(0, activeCount * 2 - 1) * stepMs + flightMs;
-  return dealFinishMs + 580; // Calm clockwise deal -> pause -> staggered flip -> betting unlocks!
+  return dealFinishMs + 460; // Smooth clockwise deal -> crisp flip -> betting unlocks!
 }
 
 function startHandWithDealSequence(roomCode) {
@@ -434,7 +434,7 @@ function scheduleAutoNextHandIfNeeded(roomCode, forceDelayMs = 0) {
   const showCount = isShowdownReveal && Array.isArray(table.lastHandResult.showdownOrder)
     ? table.lastHandResult.showdownOrder.length
     : 0;
-  const delayMs = forceDelayMs || (isShowdownReveal ? Math.max(7500, 5000 + showCount * 1050) : 3200);
+  const delayMs = forceDelayMs || (isShowdownReveal ? Math.max(6400, 4200 + showCount * 880) : 2700);
   table.nextHandAt = Date.now() + delayMs;
 
   room.autoDealTimer = setTimeout(() => {

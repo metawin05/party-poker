@@ -1,67 +1,113 @@
 /**
- * Crisp, studio-balanced Natural8-inspired Web Audio API Foley & SFX Engine.
- * - Balanced frequency profile (gentle high-shelf at 6.5 kHz, clean low-mid clarity)
- *   so cards, clay chips, and chimes sound lively and pleasant on both phone & desktop.
- * - Per-event cooldown prevents overlapping / double-triggered sounds.
- * - 100% offline Web Audio synthesis — zero external audio dependencies.
+ * Authentic Sample-Based Poker Audio Engine (Real Casino Card & Clay Chip Recordings).
+ * - Preloads 17 studio-mastered MP3 samples (/sfx/*.mp3, CC0 Kenney Casino & UI Audio)
+ *   into decoded Web Audio AudioBuffers for zero-latency playback across iOS Safari, Android, and PC.
+ * - Adds subtle natural playback-rate variation (±3%) so consecutive deals and chips sound organic.
+ * - Layers restrained, classy studio chimes only for Turn Alert, Pot Win, and Premium Hands.
+ * - Per-event cooldowns prevent double-triggers; 100% offline.
  */
 class PokerSoundEngine {
   constructor() {
     this.ctx = null;
     this.master = null;
-    this.noiseBuf = null;
+    this.outGain = null;
+    this.buffers = new Map();
+    this._loadingPromise = null;
     this.enabled = localStorage.getItem('party_poker_sfx') !== 'off';
+    const rawVol = localStorage.getItem('party_poker_sfx_vol');
+    const savedVol = rawVol === null || rawVol === '' ? NaN : Number(rawVol);
+    this.volume = Number.isFinite(savedVol) && savedVol >= 0 && savedVol <= 1 ? savedVol : 0.34;
+    // Soft studio master trim so SFX sit gently under voice/chat like Natural8 (even for saved volumes)
+    this.masterScale = 0.5;
     this._cooldowns = new Map();
     this._lastSliderTick = 0;
+
+    this._manifest = {
+      deal1: '/sfx/card-deal-1.mp3',
+      deal2: '/sfx/card-deal-2.mp3',
+      flip1: '/sfx/card-flip-1.mp3',
+      flip2: '/sfx/card-flip-2.mp3',
+      flop: '/sfx/card-flop.mp3',
+      fold: '/sfx/card-fold.mp3',
+      check: '/sfx/check-tap.mp3',
+      call1: '/sfx/chip-call-1.mp3',
+      call2: '/sfx/chip-call-2.mp3',
+      raise1: '/sfx/chip-raise-1.mp3',
+      raise2: '/sfx/chip-raise-2.mp3',
+      sweep: '/sfx/chip-sweep.mp3',
+      allin: '/sfx/chip-allin.mp3',
+      win: '/sfx/chip-win.mp3',
+      ui: '/sfx/ui-click.mp3',
+      slider: '/sfx/slider-tick.mp3',
+      tick: '/sfx/timer-tick.mp3'
+    };
+  }
+
+  _canVibrate() {
+    return Boolean(
+      navigator.vibrate &&
+      (!navigator.userActivation || navigator.userActivation.hasBeenActive)
+    );
+  }
+
+  _vibrate(pattern) {
+    if (!this._canVibrate()) return;
+    try { navigator.vibrate(pattern); } catch (_) {}
   }
 
   unlock() {
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (AudioCtx) {
-        this.ctx = new AudioCtx();
+        const ctx = new AudioCtx();
+        this.ctx = ctx;
 
-        // Gentle studio air filter: lets crisp card/chip sparkle through while taming harsh >7kHz hiss
-        const shelf = this.ctx.createBiquadFilter();
-        shelf.type = 'highshelf';
-        shelf.frequency.setValueAtTime(5800, this.ctx.currentTime);
-        shelf.gain.setValueAtTime(-5.5, this.ctx.currentTime);
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.setValueAtTime(-12, ctx.currentTime);
+        comp.knee.setValueAtTime(16, ctx.currentTime);
+        comp.ratio.setValueAtTime(2.6, ctx.currentTime);
+        comp.attack.setValueAtTime(0.003, ctx.currentTime);
+        comp.release.setValueAtTime(0.14, ctx.currentTime);
 
-        const lp = this.ctx.createBiquadFilter();
-        lp.type = 'lowpass';
-        lp.frequency.setValueAtTime(7600, this.ctx.currentTime);
-        lp.Q.setValueAtTime(0.55, this.ctx.currentTime);
+        const out = ctx.createGain();
+        out.gain.setValueAtTime(this.volume * this.masterScale, ctx.currentTime);
 
-        const comp = this.ctx.createDynamicsCompressor();
-        comp.threshold.setValueAtTime(-15, this.ctx.currentTime);
-        comp.knee.setValueAtTime(20, this.ctx.currentTime);
-        comp.ratio.setValueAtTime(3.2, this.ctx.currentTime);
-        comp.attack.setValueAtTime(0.005, this.ctx.currentTime);
-        comp.release.setValueAtTime(0.16, this.ctx.currentTime);
-
-        const gain = this.ctx.createGain();
-        gain.gain.setValueAtTime(0.76, this.ctx.currentTime);
-
-        shelf.connect(lp);
-        lp.connect(comp);
-        comp.connect(gain);
-        gain.connect(this.ctx.destination);
-        this.master = shelf;
-
-        // Pre-build 1.2s natural fine-grain noise buffer (lightly smoothed white noise)
-        const len = Math.floor(this.ctx.sampleRate * 1.2);
-        this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-        const ch = this.noiseBuf.getChannelData(0);
-        let prev = 0;
-        for (let i = 0; i < len; i++) {
-          const white = Math.random() * 2 - 1;
-          prev = prev * 0.22 + white * 0.78;
-          ch[i] = prev;
-        }
+        comp.connect(out);
+        out.connect(ctx.destination);
+        this.master = comp;
+        this.outGain = out;
       }
     }
     if (this.ctx && this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
+    }
+    if (this.ctx && !this._loadingPromise) {
+      this._preloadSamples();
+    }
+  }
+
+  _preloadSamples() {
+    const entries = Object.entries(this._manifest);
+    this._loadingPromise = Promise.all(
+      entries.map(async ([key, url]) => {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) return;
+          const arr = await res.arrayBuffer();
+          const decoded = await this.ctx.decodeAudioData(arr);
+          this.buffers.set(key, decoded);
+        } catch (_) {}
+      })
+    );
+    return this._loadingPromise;
+  }
+
+  setVolume(val) {
+    const v = Math.max(0, Math.min(1, Number(val)));
+    this.volume = Number.isFinite(v) ? v : 0.34;
+    localStorage.setItem('party_poker_sfx_vol', String(this.volume));
+    if (this.outGain && this.ctx) {
+      this.outGain.gain.setTargetAtTime(this.volume * this.masterScale, this.ctx.currentTime, 0.015);
     }
   }
 
@@ -85,8 +131,7 @@ class PokerSoundEngine {
     return Boolean(this.ctx && this.ctx.state === 'running' && this.master);
   }
 
-  // Prevents accidental double-triggers / overlapping audio clutter
-  _cooled(key, minMs = 100) {
+  _cooled(key, minMs = 90) {
     const now = performance.now();
     const last = this._cooldowns.get(key) || 0;
     if (now - last < minMs) return false;
@@ -94,52 +139,46 @@ class PokerSoundEngine {
     return true;
   }
 
-  // Clean filtered noise transient
-  _noiseBurst(t, dur, filterType, freqStart, freqEnd, q, peakGain) {
-    if (!this.noiseBuf) return;
+  _playSample(key, { delay = 0, volume = 1.0, rate = 1.0, jitter = 0.03 } = {}) {
+    const buf = this.buffers.get(key);
+    if (!buf || !this.ctx || !this.master) return false;
+    const t = this.ctx.currentTime + Math.max(0, delay);
     const src = this.ctx.createBufferSource();
-    src.buffer = this.noiseBuf;
-
-    const filter = this.ctx.createBiquadFilter();
-    filter.type = filterType;
-    filter.frequency.setValueAtTime(Math.max(80, freqStart), t);
-    if (freqEnd && freqEnd !== freqStart) {
-      filter.frequency.exponentialRampToValueAtTime(Math.max(80, freqEnd), t + dur);
-    }
-    filter.Q.setValueAtTime(q || 1.0, t);
+    src.buffer = buf;
+    const r = jitter > 0 ? rate * (1 + (Math.random() * 2 - 1) * jitter) : rate;
+    src.playbackRate.setValueAtTime(Math.max(0.5, Math.min(2.0, r)), t);
 
     const g = this.ctx.createGain();
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(peakGain, t + Math.min(0.008, dur * 0.25));
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-
-    src.connect(filter);
-    filter.connect(g);
+    g.gain.setValueAtTime(volume, t);
+    src.connect(g);
     g.connect(this.master);
-
-    const offset = Math.random() * Math.max(0.05, 1.0 - dur);
-    src.start(t, offset, dur + 0.01);
+    src.start(t);
+    return true;
   }
 
-  // Clear, airy crystal-bell tone (bright & musical, zero harshness)
-  _bellAt(t, freq, dur = 0.36, peak = 0.115) {
+  _pick(keys) {
+    return keys[Math.floor(Math.random() * keys.length)];
+  }
+
+  // Clean subtle studio chime note (used sparingly for Turn Alert, Win Accent & Premium Hand)
+  _chimeAt(t, freq, dur = 0.28, peak = 0.08) {
     const osc = this.ctx.createOscillator();
     const harm = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     const hg = this.ctx.createGain();
 
     osc.type = 'sine';
-    harm.type = 'sine';
+    harm.type = 'triangle';
     osc.frequency.setValueAtTime(freq, t);
     harm.frequency.setValueAtTime(freq * 2, t);
 
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(peak, t + 0.01);
+    g.gain.linearRampToValueAtTime(peak, t + 0.006);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
 
     hg.gain.setValueAtTime(0.0001, t);
-    hg.gain.linearRampToValueAtTime(peak * 0.26, t + 0.006);
-    hg.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.42);
+    hg.gain.linearRampToValueAtTime(peak * 0.2, t + 0.004);
+    hg.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.3);
 
     osc.connect(g);
     harm.connect(hg);
@@ -149,299 +188,202 @@ class PokerSoundEngine {
     osc.start(t);
     harm.start(t);
     osc.stop(t + dur + 0.02);
-    harm.stop(t + dur * 0.46 + 0.02);
+    harm.stop(t + dur * 0.35 + 0.02);
   }
 
-  // Crisp, light playing-card flick + gentle felt landing
-  _cardSnapAt(t, bright = 1.0, volume = 0.21) {
-    // 1. Airy laminated card edge flick (mid-high 1.6kHz -> 3.4kHz)
-    this._noiseBurst(t, 0.062, 'bandpass', 1650 * bright, 3400 * bright, 1.25, volume);
-    // 2. Light, taut table tap
-    const osc = this.ctx.createOscillator();
-    const g = this.ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(215 * bright, t + 0.012);
-    osc.frequency.exponentialRampToValueAtTime(92, t + 0.056);
-    g.gain.setValueAtTime(volume * 0.24, t + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
-    osc.connect(g);
-    g.connect(this.master);
-    osc.start(t + 0.012);
-    osc.stop(t + 0.066);
-  }
+  // ==================== PUBLIC GAMEPLAY SFX API ====================
 
-  // Realistic bright-yet-smooth casino ceramic poker chip clink
-  _clayChipAt(t, pitchScale = 1.0, volume = 0.125) {
-    const partials = [2150, 3280, 4560];
-    const gains = [1.0, 0.52, 0.24];
-    const decays = [0.056, 0.04, 0.025];
-
-    partials.forEach((f, idx) => {
-      const osc = this.ctx.createOscillator();
-      const g = this.ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(f * pitchScale, t);
-      osc.frequency.exponentialRampToValueAtTime(f * pitchScale * 0.99, t + decays[idx]);
-
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(volume * gains[idx], t + 0.0025);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + decays[idx]);
-
-      osc.connect(g);
-      g.connect(this.master);
-      osc.start(t);
-      osc.stop(t + decays[idx] + 0.01);
-    });
-
-    this._noiseBurst(t, 0.016, 'bandpass', 2800, 4200, 1.15, volume * 0.48);
-  }
-
-  // Single crisp card flip
+  // Crisp real card flip (soft & snappy like Natural8)
   playCard() {
-    if (!this.canPlay() || !this._cooled('card', 95)) return;
-    this._cardSnapAt(this.ctx.currentTime, 1.04, 0.2);
+    if (!this.canPlay() || !this._cooled('card', 80)) return;
+    this._playSample(this._pick(['flip1', 'flip2']), { volume: 0.56, rate: 1.08 });
   }
 
-  // Light, rhythmic clockwise deal riffle
-  playDealRiffle(playerCount = 4, stepMs = 76) {
-    if (!this.canPlay() || !this._cooled('deal', 500)) return;
-    const now = this.ctx.currentTime;
-    const shots = Math.min(6, Math.max(2, playerCount));
-    const dt = Math.max(0.06, Math.min(0.105, stepMs / 1000));
+  // Clockwise dealing riffle (light, crisp card slides)
+  playDealRiffle(playerCount = 4, stepMs = 70) {
+    if (!this.canPlay() || !this._cooled('deal', 420)) return;
+    const shots = Math.min(7, Math.max(2, playerCount));
+    const dt = Math.max(0.052, Math.min(0.092, stepMs / 1000));
     for (let i = 0; i < shots; i++) {
-      const t = now + i * dt;
-      this._cardSnapAt(t, 0.96 + (i % 3) * 0.05, 0.15);
+      const k = i % 2 === 0 ? 'deal1' : 'deal2';
+      this._playSample(k, {
+        delay: i * dt,
+        volume: 0.42,
+        rate: 1.06 + (i % 3) * 0.03,
+        jitter: 0.025
+      });
     }
   }
 
-  // Smooth community card deal (Flop 3-card glide / Turn & River crisp single flip)
+  // Community board reveal (Flop crisp 3-card fan; Turn/River clean single snap)
   playBoardFlip(count = 1, slow = false) {
-    if (!this.canPlay() || !this._cooled('board', 250)) return;
-    const now = this.ctx.currentTime;
+    if (!this.canPlay() || !this._cooled('board', 200)) return;
     if (count >= 3) {
-      this._noiseBurst(now, 0.22, 'bandpass', 1250, 2600, 0.95, 0.13);
-      this._cardSnapAt(now + 0.05, 0.98, 0.19);
-      this._cardSnapAt(now + 0.19, 1.05, 0.18);
-      this._cardSnapAt(now + 0.33, 1.12, 0.2);
+      this._playSample('flop', { delay: 0, volume: 0.54, rate: 1.06, jitter: 0.02 });
+      this._playSample('flip1', { delay: 0.11, volume: 0.44, rate: 1.04 });
+      this._playSample('flip2', { delay: 0.22, volume: 0.48, rate: 1.09 });
     } else {
-      const snapOffset = slow ? 0.24 : 0.04;
-      this._noiseBurst(now, slow ? 0.18 : 0.085, 'bandpass', 1350, 2800, 1.05, 0.13);
-      this._cardSnapAt(now + snapOffset, 1.08, 0.22);
+      const delay = slow ? 0.16 : 0;
+      if (slow) {
+        this._playSample('deal1', { delay: 0, volume: 0.34, rate: 0.9, jitter: 0.01 });
+      }
+      this._playSample(this._pick(['flip1', 'flip2']), {
+        delay,
+        volume: slow ? 0.68 : 0.58,
+        rate: slow ? 0.98 : 1.06
+      });
     }
   }
 
-  // Classy suspense pulse for All-In Turn / River tension
+  // Restrained All-In Turn/River heartbeat pulse
   playRunoutSuspense(isRiver = false) {
-    if (!this.canPlay() || !this._cooled('suspense', 600)) return;
+    if (!this.canPlay() || !this._cooled('suspense', 550)) return;
     const now = this.ctx.currentTime;
     const beats = isRiver ? [0, 0.28] : [0];
-    beats.forEach((offset) => {
+    beats.forEach((offset, idx) => {
       const t = now + offset;
       const osc = this.ctx.createOscillator();
       const g = this.ctx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(118, t);
-      osc.frequency.exponentialRampToValueAtTime(62, t + 0.22);
+      osc.frequency.setValueAtTime(idx === 0 ? 84 : 92, t);
+      osc.frequency.exponentialRampToValueAtTime(42, t + 0.2);
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.22, t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
+      g.gain.linearRampToValueAtTime(0.16, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
       osc.connect(g);
       g.connect(this.master);
       osc.start(t);
-      osc.stop(t + 0.28);
+      osc.stop(t + 0.26);
     });
-    if (isRiver) {
-      this._bellAt(now + 0.05, 587.33, 0.45, 0.045); // Subtle airy D5 tension shimmer
-    }
   }
 
-  // Calm one-by-one showdown reveal card flip (820ms cadence matching UI!)
+  // Smooth one-by-one Showdown card reveals (640ms cadence matching UI)
   playShowdownReveal(playerCount = 1) {
-    if (!this.canPlay() || !this._cooled('showdown', 800)) return;
-    const now = this.ctx.currentTime;
+    if (!this.canPlay() || !this._cooled('showdown', 680)) return;
     const n = Math.min(8, Math.max(1, playerCount));
     for (let p = 0; p < n; p++) {
-      const base = now + p * 0.82;
-      this._cardSnapAt(base, 0.98 + (p % 3) * 0.05, 0.19);
-      this._cardSnapAt(base + 0.12, 1.06 + (p % 3) * 0.05, 0.18);
+      const base = p * 0.64;
+      this._playSample('flip1', { delay: base, volume: 0.54, rate: 1.02 + (p % 3) * 0.03 });
+      this._playSample('flip2', { delay: base + 0.09, volume: 0.5, rate: 1.08 + (p % 3) * 0.03 });
     }
   }
 
-  // Crisp paper rustle when starting River card peel
+  // Real card slide rustle when peeling the 5th card
   playCardPeek() {
-    if (!this.canPlay() || !this._cooled('peek', 220)) return;
-    this._noiseBurst(this.ctx.currentTime, 0.075, 'bandpass', 1500, 2900, 1.25, 0.12);
+    if (!this.canPlay() || !this._cooled('peek', 200)) return;
+    this._playSample('deal2', { volume: 0.36, rate: 0.9, jitter: 0.02 });
   }
 
-  // Bright, realistic ceramic chip clink for Bet / Call / Raise
+  // Dry, crisp Natural8 clay chip clicks (Call = light click, Bet/Raise = firm stack)
   playChip(count = 2) {
-    if (!this.canPlay() || !this._cooled('chip', 120)) return;
-    const now = this.ctx.currentTime;
-    this._noiseBurst(now, 0.055, 'bandpass', 900, 1750, 0.95, 0.075);
-    const n = Math.min(4, Math.max(1, count));
-    for (let i = 0; i < n; i++) {
-      const t = now + i * 0.05;
-      const pitch = 0.96 + i * 0.045;
-      this._clayChipAt(t, pitch, 0.12);
+    if (!this.canPlay() || !this._cooled('chip', 100)) return;
+    if (count >= 4) {
+      this._playSample(this._pick(['raise1', 'raise2']), { volume: 0.68, rate: 1.04 });
+      this._playSample('call2', { delay: 0.06, volume: 0.4, rate: 1.1 });
+    } else {
+      this._playSample(this._pick(['call1', 'call2']), { volume: 0.62, rate: 1.05 });
+      if (count >= 2) {
+        this._playSample('call1', { delay: 0.055, volume: 0.36, rate: 1.12 });
+      }
     }
   }
 
-  // Smooth chip rake sweep across felt
+  // Real dealer chip rake sweeping street chips into center pot
   playPotSweep() {
-    if (!this.canPlay() || !this._cooled('sweep', 300)) return;
-    const now = this.ctx.currentTime;
-    this._noiseBurst(now, 0.22, 'bandpass', 720, 1900, 0.9, 0.1);
-    for (let i = 0; i < 3; i++) {
-      this._clayChipAt(now + 0.04 + i * 0.052, 0.94 + i * 0.06, 0.1);
-    }
+    if (!this.canPlay() || !this._cooled('sweep', 260)) return;
+    this._playSample('sweep', { volume: 0.56, rate: 1.06 });
   }
 
-  // Clean impactful ALL-IN stinger (punchy sub + bright fifth chord + chip cascade)
+  // Controlled Natural8 All-In: heavy stacked chip toss + subtle sub thump
   playAllIn() {
-    if (navigator.vibrate) {
-      try { navigator.vibrate([45, 30, 55]); } catch (_) {}
-    }
-    if (!this.canPlay() || !this._cooled('allin', 500)) return;
+    this._vibrate([45, 28, 55]);
+    if (!this.canPlay() || !this._cooled('allin', 480)) return;
+    this._playSample('allin', { volume: 0.78, rate: 1.0, jitter: 0.015 });
     const now = this.ctx.currentTime;
-
     const sub = this.ctx.createOscillator();
     const sg = this.ctx.createGain();
     sub.type = 'sine';
-    sub.frequency.setValueAtTime(140, now);
-    sub.frequency.exponentialRampToValueAtTime(56, now + 0.38);
-    sg.gain.setValueAtTime(0.0001, now);
-    sg.gain.linearRampToValueAtTime(0.24, now + 0.018);
-    sg.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+    sub.frequency.setValueAtTime(98, now + 0.01);
+    sub.frequency.exponentialRampToValueAtTime(42, now + 0.3);
+    sg.gain.setValueAtTime(0.0001, now + 0.01);
+    sg.gain.linearRampToValueAtTime(0.15, now + 0.025);
+    sg.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
     sub.connect(sg);
     sg.connect(this.master);
-    sub.start(now);
-    sub.stop(now + 0.44);
-
-    // Clear dramatic fifth chord (D4 -> A4 -> D5)
-    this._bellAt(now + 0.015, 293.66, 0.44, 0.1);
-    this._bellAt(now + 0.045, 440.0, 0.42, 0.095);
-    this._bellAt(now + 0.075, 587.33, 0.38, 0.075);
-    this.playChip(3);
+    sub.start(now + 0.01);
+    sub.stop(now + 0.34);
   }
 
-  // Natural wooden poker-table double knock for Check (mid-bright woody tap)
+  // Soft muted wooden knuckle-tap for Check (like Natural8 video)
   playCheck() {
-    if (!this.canPlay() || !this._cooled('check', 180)) return;
-    const now = this.ctx.currentTime;
-    [0, 0.115].forEach((offset, idx) => {
-      const t = now + offset;
-      const osc = this.ctx.createOscillator();
-      const g = this.ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(idx === 0 ? 260 : 285, t);
-      osc.frequency.exponentialRampToValueAtTime(105, t + 0.05);
-      g.gain.setValueAtTime(0.24, t);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.062);
-      osc.connect(g);
-      g.connect(this.master);
-      osc.start(t);
-      osc.stop(t + 0.07);
-
-      this._noiseBurst(t, 0.022, 'bandpass', 820, 1450, 1.7, 0.12);
-    });
+    if (!this.canPlay() || !this._cooled('check', 170)) return;
+    this._playSample('check', { volume: 0.62, rate: 1.1, jitter: 0.02 });
   }
 
-  // Crisp felt card muck slide for Fold
+  // Quick, light card muck slide for Fold
   playFold() {
-    if (!this.canPlay() || !this._cooled('fold', 160)) return;
-    const now = this.ctx.currentTime;
-    this._noiseBurst(now, 0.095, 'bandpass', 1550, 820, 1.15, 0.13);
-    this._noiseBurst(now + 0.045, 0.085, 'bandpass', 1350, 740, 1.15, 0.1);
+    if (!this.canPlay() || !this._cooled('fold', 150)) return;
+    this._playSample('fold', { volume: 0.56, rate: 1.08 });
   }
 
-  // Clear, pleasant Natural8 turn chime (A5 -> D6)
+  // Subtle Natural8 Turn Alert double-pop
   playTurn() {
-    if (navigator.vibrate) {
-      try { navigator.vibrate([24, 22, 24]); } catch (_) {}
-    }
-    if (!this.canPlay() || !this._cooled('turn', 400)) return;
+    this._vibrate([20, 22, 20]);
+    if (!this.canPlay() || !this._cooled('turn', 380)) return;
     const now = this.ctx.currentTime;
-    this._bellAt(now, 880.0, 0.3, 0.1);
-    this._bellAt(now + 0.085, 1174.66, 0.38, 0.11);
+    this._chimeAt(now, 783.99, 0.18, 0.055);          // G5
+    this._chimeAt(now + 0.078, 1046.5, 0.24, 0.062);  // C6
   }
 
-  // Crisp soft countdown tick for final 5 seconds
+  // Subtle countdown tick for final 5 seconds
   playTick(urgent = false) {
-    if (!this.canPlay() || !this._cooled('tick', 400)) return;
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const g = this.ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(urgent ? 880 : 660, now);
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(urgent ? 0.085 : 0.055, now + 0.005);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
-    osc.connect(g);
-    g.connect(this.master);
-    osc.start(now);
-    osc.stop(now + 0.08);
+    if (!this.canPlay() || !this._cooled('tick', 380)) return;
+    this._playSample('tick', {
+      volume: urgent ? 0.52 : 0.34,
+      rate: urgent ? 1.18 : 0.98,
+      jitter: 0.01
+    });
+    if (urgent) {
+      this._playSample('tick', { delay: 0.12, volume: 0.32, rate: 1.32, jitter: 0.01 });
+    }
   }
 
-  // Uplifting sparkling Major-9th win chord (G5 -> B5 -> D6 -> G6)
+  // Smooth Natural8 Pot Win: cascading chip sweep + soft warm resolve
   playWin() {
-    if (!this.canPlay() || !this._cooled('win', 900)) return;
+    if (!this.canPlay() || !this._cooled('win', 850)) return;
+    this._playSample('win', { volume: 0.68, rate: 1.02, jitter: 0.015 });
     const now = this.ctx.currentTime;
-    const notes = [659.25, 783.99, 987.77, 1318.51]; // E5 -> G5 -> B5 -> E6 bright & joyful!
-    notes.forEach((freq, i) => {
-      this._bellAt(now + i * 0.075, freq, 0.52, 0.1);
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+      this._chimeAt(now + 0.08 + i * 0.07, freq, 0.38, 0.044);
     });
   }
 
-  // Sparkling crystal chime for Premium Starting Hand (AA-JJ / AK / TT-99)
+  // Restrained sparkle for Premium Starting Hands (AA-JJ / AK / TT-99)
   playPremiumHand(tier = 'silver') {
-    if (tier === 'gold' && navigator.vibrate) {
-      try { navigator.vibrate([16, 18, 22]); } catch (_) {}
-    }
-    if (!this.canPlay() || !this._cooled('premium', 1200)) return;
+    if (tier === 'gold') this._vibrate([16, 18, 22]);
+    if (!this.canPlay() || !this._cooled('premium', 1100)) return;
     const now = this.ctx.currentTime;
     const notes = tier === 'gold'
-      ? [783.99, 987.77, 1174.66, 1567.98] // G5 -> B5 -> D6 -> G6 crystal sparkle!
-      : [659.25, 880.0, 1174.66];          // E5 -> A5 -> D6
+      ? [783.99, 987.77, 1174.66, 1567.98]
+      : [659.25, 880.0, 1174.66];
     notes.forEach((freq, i) => {
-      this._bellAt(now + i * 0.068, freq, 0.44, tier === 'gold' ? 0.085 : 0.072);
+      this._chimeAt(now + i * 0.062, freq, 0.3, tier === 'gold' ? 0.048 : 0.038);
     });
   }
 
-  // Clean light UI button tap
+  // Soft matte UI click
   playUiClick() {
-    if (!this.canPlay() || !this._cooled('ui', 60)) return;
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const g = this.ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(980, now);
-    osc.frequency.exponentialRampToValueAtTime(540, now + 0.025);
-    g.gain.setValueAtTime(0.052, now);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
-    osc.connect(g);
-    g.connect(this.master);
-    osc.start(now);
-    osc.stop(now + 0.035);
+    if (!this.canPlay() || !this._cooled('ui', 55)) return;
+    this._playSample('ui', { volume: 0.42, rate: 1.04, jitter: 0.02 });
   }
 
-  // Crisp subtle raise-slider detent tick
+  // Soft precision raise-slider detent tick
   playSliderTick() {
     if (!this.canPlay()) return;
     const ms = performance.now();
-    if (ms - this._lastSliderTick < 60) return;
+    if (ms - this._lastSliderTick < 55) return;
     this._lastSliderTick = ms;
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const g = this.ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(1280, now);
-    osc.frequency.exponentialRampToValueAtTime(780, now + 0.016);
-    g.gain.setValueAtTime(0.036, now);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
-    osc.connect(g);
-    g.connect(this.master);
-    osc.start(now);
-    osc.stop(now + 0.024);
+    this._playSample('slider', { volume: 0.34, rate: 1.06, jitter: 0.02 });
   }
 }
 
